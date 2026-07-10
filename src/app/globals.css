@@ -28,10 +28,5 @@
   background-image: var(--rng-backdrop);
 }
 
-.fx-stage {
-  background-color: var(--rng-bg);
-  background-image: var(--rng-backdrop);
-  border: 1px solid rgba(39, 39, 42, 0.8);
-  border-radius: 16px;
-  box-shadow: var(--rng-shadow-card);
-}
+/* .fx-stage now ships from @itme.day/rng-react-components (see
+ * public/rng-react-components.css, linked after this file). */

@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  CoinFlip,
-  D20Roll,
+  CoinFlipConsole,
+  D20RollConsole,
   DiceSlider,
   RngWheel,
 } from "@itme.day/rng-react-components";
@@ -25,12 +25,12 @@ const rngTabs = [
   {
     value: "d20",
     label: "D20",
-    content: <D20Roll initialTarget={11} />,
+    content: <D20RollConsole initialTarget={11} />,
   },
   {
     value: "coin-flip",
     label: "Coin Flip",
-    content: <CoinFlip initialPrediction="orange" />,
+    content: <CoinFlipConsole initialPrediction="orange" />,
   },
 ] as const;
 
