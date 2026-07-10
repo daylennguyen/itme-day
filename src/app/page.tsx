@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 
+import { TextFx } from "@itme.day/rng-react-components";
+import { motion } from "motion/react";
+
 import { GobbyMascotHub } from "@/components/hub/gobby-mascot-hub";
 import { HubHome } from "@/components/hub/hub-home";
 import { RngDemoTabs } from "@/components/rng-demo-tabs";
 import { SiteFooter } from "@/components/site-footer";
 import { SlidingTabTrigger } from "@/components/sliding-tab-trigger";
-import { TextFxPanel } from "@/components/text-fx/text-fx-panel";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 
 export default function HomePage() {
@@ -57,7 +59,26 @@ export default function HomePage() {
         </TabsContent>
 
         <TabsContent value="fx" className="mt-0">
-          <TextFxPanel />
+          <motion.header
+            className="mb-6 flex flex-col gap-2"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+          >
+            <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+              Text FX
+            </p>
+            <h1 className="text-3xl font-semibold tracking-tight">
+              Goblin text renderer
+            </h1>
+            <p className="text-muted-foreground">
+              RuneScape-style chat colours &amp; effects. Type, pick, and watch
+              it move.
+            </p>
+          </motion.header>
+
+          {/* The library bundles no font; supply the app's own face. */}
+          <TextFx fontFamily={`var(--font-runescape), ui-sans-serif, sans-serif`} />
         </TabsContent>
       </Tabs>
 

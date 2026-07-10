@@ -14,7 +14,7 @@
     "postinstall": "node scripts/copy-rng-styles.mjs"
   },
   "dependencies": {
-    "@itme.day/rng-react-components": "^0.1.4",
+    "@itme.day/rng-react-components": "^0.4.0",
     "@radix-ui/react-slot": "^1.2.4",
     "@radix-ui/react-tabs": "^1.1.13",
     "animejs": "^3.2.2",
