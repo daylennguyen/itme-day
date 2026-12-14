@@ -22,7 +22,7 @@ npm run dev
 
 ## Hero
 
-The home page background is a WebGL cloud shader (`app/components/ui/cloud-shader.tsx`, based on Aceternity UI's cloud-shader). Scroll progress drives the clouds, so nothing moves unless the reader scrolls; colours are set in `app/hero/ScrollHero.tsx`.
+Every page's background is a WebGL cloud shader (`app/components/ui/cloud-shader.tsx`, based on Aceternity UI's cloud-shader). Scroll progress drives the clouds, so nothing moves unless the reader scrolls; day (light theme) and starry night (dark theme) colours are set in `app/components/SkyBackground.tsx`.
 
 ## Deploy (Vercel)
 

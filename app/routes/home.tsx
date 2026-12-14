@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { ArticleTags } from '@/components/ArticleTags'
 import { ArticleThumbnail } from '@/components/ArticleThumbnail'
 import { Card } from '@/components/Card'
@@ -8,7 +7,6 @@ import Link from '@/components/Link'
 import { Photos } from '@/components/Photos'
 import { ProjectPoster } from '@/components/ProjectPoster'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
-import { ScrollHero } from '@/hero/ScrollHero'
 import logoCodingWithKids from '@/images/logos/coding-with-kids.svg'
 import logoComcast from '@/images/logos/comcast.svg'
 import logoEarthEconomics from '@/images/logos/earth-economics.svg'
@@ -185,11 +183,9 @@ function Resume() {
 export default function Home({ loaderData }: Route.ComponentProps) {
   let { articles } = loaderData
   let gobby = arrangeProjects(projects).lead
-  let trackRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div ref={trackRef}>
-      <ScrollHero trackRef={trackRef} />
+    <div>
       <Container className="mt-9 flex min-h-[70svh] flex-col justify-end pb-[30svh]">
         <div className="max-w-2xl">
           <SplitHeading className="font-display text-4xl font-medium tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100">

@@ -5,7 +5,6 @@ import { flushSync } from 'react-dom'
 import { Container } from '@/components/Container'
 import { Image } from '@/components/Image'
 import Link from '@/components/Link'
-import { WavePauseButton } from '@/components/WavePause'
 import avatarImage from '@/images/avatar.jpg'
 import { usePathname } from '@/lib/navigation'
 import { type Theme, useTheme } from '@/lib/theme'
@@ -428,7 +427,6 @@ export function Header() {
               </div>
               <div className="flex justify-end md:flex-1">
                 <div className="pointer-events-auto flex items-center gap-2">
-                  <WavePauseButton />
                   <ThemeToggle />
                 </div>
               </div>

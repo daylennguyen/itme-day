@@ -10,13 +10,13 @@ Agent notes for the personal site (itme.day). Vite + React Router 8 (framework m
 | `app/routes/`                       | Route modules (`loader` runs at build time, `meta` sets SEO)                        |
 | `app/components/`                   | UI components                                                                       |
 | `app/motion/`                       | `MotionProvider` (Lenis driven by `gsap.ticker`), presets, `Reveal`, `SplitHeading` |
-| `app/hero/`                         | Home hero: scroll-driven cloud shader (`components/ui/cloud-shader.tsx`)            |
+| `app/components/SkyBackground.tsx`  | Site background on every page: scroll-driven cloud sky, day/night by theme          |
 | `content/articles/<slug>/index.mdx` | Published MDX articles                                                              |
 | `api/subscribe.ts`                  | Vercel Function for the newsletter (Resend)                                         |
 
 ## Rules
 
-- No autoplaying video anywhere. The hero only moves with scroll, so it stays on under reduced motion (Windows with animations off reports reduced motion).
+- No autoplaying video anywhere. The sky background only moves with scroll, so it stays on under reduced motion (Windows with animations off reports reduced motion).
 - Every animation needs a reduced-motion version (`gsap.matchMedia` with `REDUCED_MOTION_QUERY`).
 - Pages must render fully in the prerendered HTML; read browser-only state (search params, media queries) after hydration.
 - No analytics.

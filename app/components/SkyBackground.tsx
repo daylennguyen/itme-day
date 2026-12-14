@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 
 import { CloudShader } from '@/components/ui/cloud-shader'
-import { useWavePause } from '@/components/WavePause'
 import { useTheme } from '@/lib/theme'
 import { ScrollTrigger } from '@/motion/gsap'
 
@@ -24,39 +23,30 @@ const SKIES = {
 } as const
 
 /**
- * The home page background: a fixed, full-screen cloud shader that only moves when you scroll.
- * Scroll progress across `trackRef` (the whole home page) drives the clouds. Nothing moves on
- * its own, so it stays on under reduced motion (Windows with animations off reports it).
+ * The site background on every page: a fixed, full-screen cloud shader that only moves when you
+ * scroll. Scroll progress through the whole page drives the clouds. Nothing moves on its own, so it
+ * stays on under reduced motion (Windows with animations off reports it).
  */
-export function ScrollHero({ trackRef }: { trackRef: React.RefObject<HTMLElement | null> }) {
+export function SkyBackground() {
   let progress = useRef(0)
   let { resolvedTheme } = useTheme()
   let sky = SKIES[resolvedTheme ?? 'dark']
-  let { setHidden } = useWavePause()
 
-  // The sky is opaque, so the animated wave behind it can stop while home is open.
+  // Measured from the top of the document to the bottom of the scroll range, so it fits any page;
+  // MotionProvider refreshes ScrollTrigger on each route change, which re-measures `max`.
   useEffect(() => {
-    setHidden(true)
-    return () => setHidden(false)
-  }, [setHidden])
-
-  // A passive effect, not a layout effect: the parent's ref is attached only after the
-  // children's layout effects have run.
-  useEffect(() => {
-    if (!trackRef.current) return
     let trigger = ScrollTrigger.create({
-      trigger: trackRef.current,
-      start: 'top top',
-      end: 'bottom bottom',
+      start: 0,
+      end: 'max',
       onUpdate: (self) => {
         progress.current = self.progress
       },
     })
     return () => trigger.kill()
-  }, [trackRef])
+  }, [])
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <CloudShader progress={progress} className="h-full w-full" {...sky} />
       {/* Keeps text and glass cards readable over bright clouds. */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/30 dark:from-black/30 dark:to-black/45" />

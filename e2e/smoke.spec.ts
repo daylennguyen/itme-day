@@ -36,8 +36,8 @@ test('an article opens from the list', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
 })
 
-test('the cloud hero only moves with scroll', async ({ page }) => {
-  await page.goto('/')
+test('the cloud sky only moves with scroll', async ({ page }) => {
+  await page.goto('/about')
   const canvas = page.locator('canvas[data-scroll-driven]')
   await expect(canvas).toHaveCount(1)
   await page.waitForTimeout(500)
@@ -50,7 +50,7 @@ test('the cloud hero only moves with scroll', async ({ page }) => {
   expect(await time()).not.toBe(still)
 })
 
-test('reduced motion still drives the cloud hero', async ({ browser }) => {
+test('reduced motion still drives the cloud sky', async ({ browser }) => {
   // The clouds only follow the reader's scroll, so they stay on with reduced motion.
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await context.newPage()
