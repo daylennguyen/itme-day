@@ -1,0 +1,252 @@
+@import "@fontsource-variable/fraunces/wght.css";
+@import "tailwindcss";
+@import "./prism.css" layer(components);
+
+@plugin "@tailwindcss/typography";
+@config "./typography.ts";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* View transitions: opacity cross-fade of page content on navigation. The
+   `root` snapshot is frozen so the fixed glass chrome (header, sheet, wave)
+   never animates — backdrop-blur elements flash badly during transitions. */
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* React Router links start the view transition; <main> carries the page-fade class. */
+.page-transition {
+  view-transition-name: page;
+  view-transition-class: page-fade;
+}
+
+::view-transition-old(.page-fade) {
+  animation: var(--duration-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-fade) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Theme toggle: un-freeze root and cross-fade the whole page (wave included).
+   Scoped to the data attribute set by the theme button so nav transitions keep
+   the chrome static. */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-old(.page-fade) {
+  animation: 260ms ease both vt-fade reverse;
+}
+html[data-theme-transition]::view-transition-new(root),
+html[data-theme-transition]::view-transition-new(.page-fade) {
+  animation: 260ms ease both vt-fade;
+}
+
+html {
+  color-scheme: light;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+/* Fixed header bars sit below the notch. Fallbacks match the header's
+   --spacing(6) / --spacing(3) offsets when those variables are unset. */
+.header-bar-top {
+  top: calc(var(--header-top, 1.5rem) + env(safe-area-inset-top, 0px));
+}
+
+.avatar-bar-top {
+  top: calc(var(--avatar-top, 0.75rem) + env(safe-area-inset-top, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Background gradient palette — light = soft indigo/violet pastel, dark = deep indigo→violet→cyan. */
+:root {
+  --wave-bg-from: #e0e7ff; /* indigo-100 */
+  --wave-bg-to: #ddd6fe; /* violet-200 */
+  --wave-via: #a78bfa; /* violet-400 */
+  --wave-to: #67e8f9; /* cyan-300 */
+}
+
+.dark {
+  --wave-bg-from: #1a1033;
+  --wave-bg-to: #12081f;
+  --wave-via: #7c3aed; /* violet-600 */
+  --wave-to: #22d3ee; /* cyan-400 */
+}
+
+/* Readable plate for long copy. Frosted, but denser than chrome glass so
+   paragraphs keep contrast while the wave still tints the surface. */
+.reading-wash {
+  border-radius: 1.5rem;
+  background-color: --alpha(var(--color-white) / 78%);
+  background-image: linear-gradient(
+    165deg,
+    --alpha(var(--color-white) / 88%) 0%,
+    --alpha(var(--color-indigo-100) / 55%) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid --alpha(var(--color-white) / 70%);
+  box-shadow:
+    inset 0 1px 0 --alpha(var(--color-white) / 80%),
+    0 12px 32px --alpha(var(--color-zinc-900) / 6%);
+}
+
+.dark .reading-wash {
+  background-color: --alpha(var(--color-zinc-950) / 72%);
+  background-image: linear-gradient(
+    165deg,
+    --alpha(var(--color-white) / 10%) 0%,
+    --alpha(var(--color-violet-950) / 40%) 100%
+  );
+  border-color: --alpha(var(--color-white) / 12%);
+  box-shadow:
+    inset 0 1px 0 --alpha(var(--color-white) / 14%),
+    0 16px 36px --alpha(var(--color-black) / 35%);
+}
+
+@keyframes die-tip {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.die-tip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .die-tip {
+    animation: die-tip 1s ease-in-out infinite;
+  }
+}
+
+/* Frosted surface for chrome and cards. A top sheen plus a tint taken from
+   the wave keeps the blur from reading as a gray slab. */
+@utility glass {
+  background-color: --alpha(var(--color-white) / 46%);
+  background-image: linear-gradient(
+    165deg,
+    --alpha(var(--color-white) / 72%) 0%,
+    --alpha(var(--color-indigo-100) / 24%) 48%,
+    --alpha(var(--color-cyan-200) / 30%) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.65);
+  backdrop-filter: blur(18px) saturate(1.65);
+  border: 1px solid --alpha(var(--color-white) / 62%);
+  box-shadow:
+    inset 0 1px 0 --alpha(var(--color-white) / 78%),
+    0 10px 28px --alpha(var(--color-zinc-900) / 8%);
+}
+
+.dark .glass,
+.dark.glass {
+  background-color: --alpha(var(--color-zinc-950) / 52%);
+  background-image: linear-gradient(
+    165deg,
+    --alpha(var(--color-white) / 16%) 0%,
+    --alpha(var(--color-violet-600) / 18%) 46%,
+    --alpha(var(--color-cyan-400) / 12%) 100%
+  );
+  border-color: --alpha(var(--color-white) / 16%);
+  box-shadow:
+    inset 0 1px 0 --alpha(var(--color-white) / 22%),
+    0 14px 36px --alpha(var(--color-black) / 42%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: --alpha(var(--color-white) / 92%);
+    background-image: none;
+  }
+
+  .dark .glass,
+  .dark.glass {
+    background-color: --alpha(var(--color-zinc-900) / 92%);
+    background-image: none;
+  }
+
+  .reading-wash {
+    background-color: --alpha(var(--color-white) / 94%);
+    background-image: none;
+  }
+
+  .dark .reading-wash {
+    background-color: --alpha(var(--color-zinc-950) / 92%);
+    background-image: none;
+  }
+}
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+}

@@ -1,0 +1,33 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { ReferenceRoles } from '@/components/ReferenceRoles'
+
+import thumbnail from './thumbnail.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-13',
+  title: 'Tell each reference what job it has',
+  description:
+    'A reference plate only helps if you say what to take from it and what to leave out. Character, location, and prop are different jobs.',
+  tags: ['ai-images', 'references'],
+  thumbnail,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+I do not hand a model a pile of pictures and hope. Each plate has a job, and I say the job.
+
+A character plate is there for the person. I tell it to take the face and the body, and to leave the background and the clothes if those belong to another plate. A location plate is the room. I do not want the people who happened to be standing in that photo. A prop plate is the object. I do not want the table it was sitting on, unless the table is the point.
+
+When I skip that, the plates get mixed. Wallpaper from the room shows up on the jacket. A stranger’s face comes along with the chair. The picture was specific. The instruction was not.
+
+<figure>
+  <ReferenceRoles />
+  <figcaption>
+    Character, location, and prop are different jobs. Say what to take and what
+    to leave.
+  </figcaption>
+</figure>
+
+I use the same three labels every time. The prompt names the label and the limit. Take this. Leave that.

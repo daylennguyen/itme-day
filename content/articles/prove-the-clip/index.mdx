@@ -1,0 +1,45 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { ClipChecks } from '@/components/ClipChecks'
+
+import thumbnail from './thumbnail.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-13',
+  title: 'Prove the clip before you argue about it',
+  description:
+    'Check the cost, the frame size, and a few stills at fixed times before deciding a generated clip is good or bad.',
+  tags: ['ai-video', 'qa'],
+  thumbnail,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+I used to watch a generated clip once and decide whether I liked it. That decision came before I knew what the file was.
+
+A draft is allowed to be small. I want the price of that draft before I run it, and I want it landscape. About ten seconds at 480p is enough to see if the motion is the motion I asked for. A final can wait until the draft is the right shot.
+
+The measurement is one line:
+
+```bash
+ffprobe -v error \
+  -select_streams v:0 \
+  -show_entries stream=width,height \
+  -of csv=p=0 \
+  clip.mp4
+```
+
+Width, then height. I keep the file when the first number is larger. 854 by 480 can go in a 16:9 cut. 480 by 854 cannot. Watching the clip will not fix the frame.
+
+Then I pull three stills, at the same times, every time: one second, two and a half seconds, four and a half. Those are the pictures I compare next week. “It felt better” is not a note I can reopen.
+
+<figure>
+  <ClipChecks />
+  <figcaption>
+    Cost, then frame size, then the same three timestamps. Taste comes after
+    those.
+  </figcaption>
+</figure>
+
+If the clip has to hold a person and a place, those references go in before the run. The draft is how I see whether the motion kept them. I do not keep a clip I cannot measure.

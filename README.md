@@ -1,38 +1,39 @@
 # itme.day
 
-Minimal **project link hub** for [itme.day](https://itme.day): one page listing outbound links to projects. The homepage Gobby mascot face uses [Motion](https://motion.dev/) and Flubber (ported from Chill Component / dnd5e login).
+Daylen Nguyen's portfolio. Vite + React Router 8 (prerendered, no server), TypeScript, Tailwind 4, GSAP + ScrollTrigger, Lenis.
 
-## Local development
+## Develop
 
-```bash
+```sh
 npm install
+cp .env.example .env   # optional: Steam and Resend keys
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+| Script              | What it does                                             |
+| ------------------- | -------------------------------------------------------- |
+| `npm run dev`       | Dev server                                               |
+| `npm run build`     | Prerender every page into `build/client`                 |
+| `npm run preview`   | Serve `build/client` the way Vercel does (404s included) |
+| `npm run lint`      | Biome                                                    |
+| `npm run typecheck` | Route typegen + `tsc`                                    |
+| `npm test`          | Vitest                                                   |
+| `npm run test:e2e`  | Playwright smoke test against the built site             |
 
-## Edit links
+## Hero video
 
-Update [`src/data/projects.ts`](src/data/projects.ts) (`id`, `title`, `href`, optional `description`).
+The home page background is a scroll-scrubbed clip: an MP4 on desktop, a 180-frame WebP sequence on phones, and a still for reduced motion or Save-Data. It never autoplays. To replace the clip:
 
-## Verify
-
-```bash
-npm run lint
-npm test
-npm run build
-npm run test:e2e
+```sh
+scripts/encode-hero.sh path/to/clip.mp4
 ```
 
-## Deploy
+## Deploy (Vercel)
 
-Deploy to **Vercel** with the **repository root** as the project root (single Next.js app, not a monorepo).
+`vercel.json` builds with `npm run build` and serves `build/client`; `api/subscribe.ts` is the only function.
 
-- GitHub: https://github.com/daylennguyen/itme-day
-- Vercel: https://itme-day.vercel.app
+Environment variables: `RESEND_API_KEY`, `RESEND_FROM`, `STEAM_WEB_API_KEY`, `STEAM_ID`, and optionally `VITE_SITE_URL`.
 
-## Agents
+Steam stats are fetched at build time. `.github/workflows/daily-rebuild.yml` calls a Vercel deploy hook once a day; add the hook URL as the repo secret `VERCEL_DEPLOY_HOOK_URL`.
 
-- Prefer **`gh`** for GitHub (create repo, push, PRs).
-- Use **GitHub MCP** only as a fallback and only when authenticated as **DaylenNguyen** (not `dnguyen1-godaddy`).
-- Run `gh auth status` before any push or MCP GitHub operation.
+See `AGENTS.md` for the content pipeline and project rules.

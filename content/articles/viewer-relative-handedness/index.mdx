@@ -1,0 +1,40 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { HandednessFigure } from '@/components/HandednessFigure'
+
+import thumbnail from './thumbnail.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-09',
+  title: 'Say left twice: viewer-relative handedness in AI image prompts',
+  description:
+    'Image models flip a missing sleeve or a tattoo unless the prompt names the side in body terms and camera terms, and says which view.',
+  tags: ['ai-images', 'prompting'],
+  thumbnail,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+I needed a reference image of a jacket with one sleeve missing and a tattoo on one side of the neck. The prompt said which side. The front view still came back mirrored. On a front-and-back sheet, the same details sometimes flipped again between the two panels.
+
+I had written the asymmetry the way I talk about a body. “Tattoo on his right neck.” “His right sleeve is missing.” That is precise for a person standing next to me. It is ambiguous for a figure facing the camera. His right is on the viewer’s left. When the prompt only says “right,” the model often paints the right side of the picture.
+
+<figure>
+  <HandednessFigure />
+  <figcaption>
+    Front view of the dress form. His right is the viewer’s left.
+    Anatomical-only wording put the missing sleeve and the tattoo on the
+    viewer’s right.
+  </figcaption>
+</figure>
+
+The wording that held names both sides, and names the view:
+
+> Tattoo on his right neck, the viewer’s left in this frontal panel. His right sleeve is missing: on the viewer’s left, there is no sleeve.
+
+On the back view the mapping swaps. The viewer’s left is his left. A front-and-back sheet that says “viewer’s left” once will contradict itself. I name the view.
+
+When the jacket was what had to stay true, I stopped asking a full-body turnaround to carry it. I made a dress form of the jacket alone, wrote the double wording into that prompt, and used the result as the reference for later images. Those later images stopped flipping the sleeve and the tattoo.
+
+Pretty pixels do not fix a mirrored sleeve. If the side is wrong, the picture is wrong.

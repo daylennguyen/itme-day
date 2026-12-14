@@ -1,0 +1,45 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { Image } from '@/components/Image'
+import gobbyDark from './gobby-encounter-dark.png'
+import gobbyLight from './gobby-encounter-light.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-10-24',
+  title: 'Gobby, an AI dungeon master for one',
+  description:
+    'Gobby is an AI dungeon master for solo Dungeons & Dragons. It handles the dice rolls and the narration so I can adventure alone.',
+  tags: ['side-projects', 'ai', 'games'],
+  thumbnail: gobbyDark,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+A Dungeons & Dragons table usually splits the work. Someone plays the character, and someone else plays the world: the room, the goblin, the consequence of a roll. I like that loop. I also live in Seattle, and plenty of evenings the table is just me. Solo play still needs a dungeon master, so I built one.
+
+Gobby is an AI dungeon master for solo Dungeons & Dragons. It handles the dice rolls and the narration so I can adventure alone. I stay with the character. Gobby keeps the scene moving and makes the rolls. The name belongs with the rest of what I like to make. If a project involves goblins, I am probably interested.
+
+<figure>
+  <Image
+    src={gobbyDark}
+    alt="Gobby encounter gameplay interface in dark mode showing combat narration, scene audio, and action choices"
+    priority
+  />
+  <figcaption>
+    A solo combat encounter in Gobby (dark mode), showing narrative pacing,
+    audio narration, and branching action choices.
+  </figcaption>
+</figure>
+
+I built Gobby with Next.js. I care about clean code: readable, boring in the best way, and easy for the next person (often future me) to pick up. A solo dungeon master is the kind of project I can hold in my head. It does a few jobs on purpose, and I enjoy using it afterward. That is the size of thing I want to keep around.
+
+<figure>
+  <Image
+    src={gobbyLight}
+    alt="Gobby encounter gameplay interface in light mode showing combat narration, scene audio, and action choices"
+  />
+  <figcaption>The same encounter in light mode.</figcaption>
+</figure>
+
+Most of what I build lives at [itme.day](https://itme.day), a small hub for whatever I am currently tinkering with. Gobby lives there, too. I studied computer science at the University of Washington Tacoma, and I build software at GoDaddy. The projects I keep returning to come back to the same interests: clean code, dice, and goblins. Gobby is the current one. If you want to try a session, head over to the [Gobby landing page](https://gobby.itme.day/). 🐿️

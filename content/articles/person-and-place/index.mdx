@@ -1,0 +1,33 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { PersonAndPlace } from '@/components/PersonAndPlace'
+
+import thumbnail from './thumbnail.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-13',
+  title: 'Put the person and the place in before you generate',
+  description:
+    'A clip keeps a specific person in a specific place when those two pictures go in before the run. The draft shows whether the motion respected them.',
+  tags: ['ai-video', 'references'],
+  thumbnail,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+A sentence can describe what someone does. It will not reliably keep who they are, or the room they are standing in. When the shot needs both, I put those pictures in before I generate.
+
+The person plate is the face and the body I need to keep. The place plate is the room, the light, and the ground. The prompt says the action. It does not have to invent the identity or the set.
+
+I run a short draft with both plates attached. The draft is not the final. It is how I see whether the motion kept the person and the place. If the face wanders, or the room becomes a different room, I do not polish that take. I fix the plates and I run again.
+
+<figure>
+  <PersonAndPlace />
+  <figcaption>
+    The person and the place go in first. The draft shows whether the motion
+    kept them.
+  </figcaption>
+</figure>
+
+The prompt can carry the action. The plates have to carry who and where.

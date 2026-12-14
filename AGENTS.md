@@ -1,16 +1,51 @@
-## Learned User Preferences
+# AGENTS.md — itme.day
 
-- Gobby mascot source of truth is dnd5e login (`../dnd5e/apps/web/src/app/login`); sync with `npm run sync:gobby`.
-- Git commits in this repo should use `19427299+daylennguyen@users.noreply.github.com` (local git config overrides global GoDaddy email).
-- Production hub UI follows the redesign mock (`docs/itme.day Design System/redesign/`), not the README-only "Projects" copy pattern.
-- App shell uses three tabs: Home, RNG, and Text FX, with a sliding Motion tab indicator.
-- RNG tab demos should match each component's Default Storybook story props from `@itme.day/rng-react-components`.
+Agent notes for the personal site (itme.day). Vite + React Router 8 (framework mode, `ssr: false` + prerender), TypeScript (strict), Tailwind 4, GSAP + ScrollTrigger, Lenis.
 
-## Learned Workspace Facts
+## Layout
 
-- Next.js personal project hub for Daylen Nguyen; production at `https://itme.day/` (Vercel project `itme-day`).
-- Design system defines two visual worlds (hub vs RNG console) in `docs/itme.day Design System/`; production tokens live in `src/styles/design-tokens.css`.
-- Gobby face stack uses anime.js + remeda in `src/components/gobby/` (ported from dnd5e login, not Motion/Flubber).
-- `@itme.day/rng-react-components` ships Tailwind v4 CSS; copy to `public/rng-react-components.css` via `scripts/copy-rng-styles.mjs` (unwraps `@layer` for the v3 host).
-- App loads dual Tailwind stacks (v3 globals + v4 RNG bundle); Gobby face overlay uses inline `transform: translate(-50%, -50%)` instead of `-translate-x/y-1/2` classes.
-- Motion is used for page UI (tabs, cards, hero); Gobby path morphing stays on anime.js.
+| Path                                | Role                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `app/routes.ts`                     | Route table; every route is prerendered (see `react-router.config.ts`)                            |
+| `app/routes/`                       | Route modules (`loader` runs at build time, `meta` sets SEO)                                      |
+| `app/components/`                   | UI components                                                                                     |
+| `app/motion/`                       | `MotionProvider` (Lenis driven by `gsap.ticker`), presets, `Reveal`, `SplitHeading`               |
+| `app/hero/`                         | Scroll-scrubbed hero: MP4 on desktop, WebP frames on phones, still for reduced motion / Save-Data |
+| `content/articles/<slug>/index.mdx` | Published MDX articles                                                                            |
+| `api/subscribe.ts`                  | Vercel Function for the newsletter (Resend)                                                       |
+| `public/hero/`                      | Hero video and frames; regenerate with `scripts/encode-hero.sh`                                   |
+
+## Rules
+
+- No autoplaying video anywhere. The hero only moves with scroll.
+- Every animation needs a reduced-motion version (`gsap.matchMedia` with `REDUCED_MOTION_QUERY`).
+- Pages must render fully in the prerendered HTML; read browser-only state (search params, media queries) after hydration.
+- No analytics.
+- Keep the purple + glass look.
+- `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` must pass before a PR.
+
+## Learnings → articles
+
+Canonical capture for AI image/video generation learnings lives under [`md/learnings/`](md/learnings/README.md).
+
+| Path                           | Role                                 |
+| ------------------------------ | ------------------------------------ |
+| `md/learnings/case-studies/`   | One experiment or insight            |
+| `md/learnings/topics/`         | Evergreen notes                      |
+| `md/learnings/public-drafts/`  | Article outline before MDX           |
+| `md/learnings/media/`          | Publication-safe stills and diagrams |
+| `content/articles/*/index.mdx` | Published MDX articles               |
+
+### Rituals
+
+1. After a noteworthy Flow or Higgsfield generation: extract → case study if the lesson generalizes.
+2. Before drafting publicly: check `md/learnings/topics/` for duplicates.
+3. Promote with: case study `status: ready` → `public-drafts/<slug>.md` → `content/articles/<slug>/index.mdx`.
+4. Extraction SOP (Flow + Higgsfield, ffprobe/ffmpeg): see [`md/learnings/README.md`](md/learnings/README.md).
+5. `app/lib/learnings.test.ts` checks the index: a `published` case study points at a real article and public draft, and figure files named in the study exist.
+
+Production shot logs and locked plates may also exist in the separate DCC workspace; do not invent DCC paths here. Cross-link by generation-log row ID in case study frontmatter when known.
+
+## Articles
+
+Articles are MDX under `content/articles/*/index.mdx`, discovered by `app/lib/articles.ts` and added to the prerender list automatically. Each exports `article` (`title`, `description`, `author`, `date`, optional `tags` and `thumbnail`) and wraps its body in `ArticleLayout`.
