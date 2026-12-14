@@ -68,7 +68,7 @@ function Article({ article, priority = false }: { article: ArticleWithSlug; prio
         <ArticleTags tags={article.tags} linked className="mb-3" />
         <Card.Title href={`/articles/${article.slug}`}>{article.title}</Card.Title>
         <Card.Description>{article.description}</Card.Description>
-        <Card.Cta tone="teal">Read Article</Card.Cta>
+        <Card.Cta tone="teal">Read article</Card.Cta>
       </div>
     </Card>
   )
@@ -184,7 +184,6 @@ function Resume() {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   let { articles } = loaderData
-  let featured = articles[0]
   let gobby = arrangeProjects(projects).lead
   let trackRef = useRef<HTMLDivElement>(null)
 
@@ -224,56 +223,60 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <Photos />
       </Reveal>
       <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <section aria-label="Articles">
-            <div className="flex flex-col gap-16">
-              {featured ? (
-                <Reveal>
-                  <Article article={featured} priority />
-                </Reveal>
-              ) : null}
-              {articles.slice(1).map((article) => (
-                <Reveal key={article.slug}>
-                  <Article article={article} />
-                </Reveal>
-              ))}
-            </div>
-            {articles.length > 1 ? (
-              <Link
-                href="/articles"
-                className="group mt-10 inline-flex items-center gap-1.5 rounded-full glass px-4 py-2 text-sm font-medium text-zinc-700 transition-[transform,box-shadow,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:text-zinc-950 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 motion-reduce:hover:translate-y-0 dark:text-zinc-200 dark:hover:border-white/30 dark:hover:text-white dark:focus-visible:outline-teal-400"
-              >
-                All Articles
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                >
-                  →
-                </span>
-              </Link>
-            ) : null}
-          </section>
-          <div className="space-y-16 lg:pl-16 xl:pl-24">
-            {gobby ? (
-              <Reveal>
-                <Card as="article" surface="glass">
-                  <ProjectPoster name={gobby.poster} featured />
-                  <h2
-                    translate="no"
-                    className="mt-6 text-base font-semibold tracking-tight text-balance text-zinc-800 transition-[color] duration-300 group-hover:text-zinc-950 dark:text-zinc-100 dark:group-hover:text-white"
-                  >
-                    <Card.Link href={gobby.href}>{gobby.name}</Card.Link>
-                  </h2>
-                  <Card.Description>{gobby.description}</Card.Description>
-                  <Card.Cta tone="cyan">Open Gobby</Card.Cta>
-                </Card>
-              </Reveal>
-            ) : null}
+        <div className="mx-auto grid max-w-xl grid-cols-1 items-start gap-8 lg:max-w-none lg:grid-cols-2 lg:gap-16 xl:gap-24">
+          {gobby ? (
             <Reveal>
-              <Resume />
+              <Card as="article" surface="glass">
+                <ProjectPoster name={gobby.poster} featured />
+                <h2
+                  translate="no"
+                  className="mt-6 text-base font-semibold tracking-tight text-balance text-zinc-800 transition-[color] duration-300 group-hover:text-zinc-950 dark:text-zinc-100 dark:group-hover:text-white"
+                >
+                  <Card.Link href={gobby.href}>{gobby.name}</Card.Link>
+                </h2>
+                <Card.Description>{gobby.description}</Card.Description>
+                <Card.Cta tone="cyan">Open Gobby</Card.Cta>
+              </Card>
             </Reveal>
-          </div>
+          ) : null}
+          <Reveal>
+            <Resume />
+          </Reveal>
         </div>
+        {/* Articles alternate sides on wide screens so the clip stays visible beside each one. */}
+        <section
+          aria-labelledby="home-articles"
+          className="dark mx-auto mt-28 max-w-xl lg:max-w-none"
+        >
+          <h2
+            id="home-articles"
+            className="font-display text-3xl font-medium tracking-tight text-zinc-100 sm:text-4xl"
+          >
+            Articles
+          </h2>
+          <ol className="mt-10 flex flex-col gap-16 lg:gap-28">
+            {articles.map((article, index) => (
+              <li
+                key={article.slug}
+                className={
+                  index % 2 === 1 ? 'lg:ml-auto lg:w-[calc(50%-2rem)]' : 'lg:w-[calc(50%-2rem)]'
+                }
+              >
+                <Reveal>
+                  <Article article={article} priority={index === 0} />
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          {articles.length > 1 ? (
+            <Link
+              href="/articles"
+              className="mt-16 inline-flex items-center rounded-full glass px-5 py-2.5 text-sm font-medium text-zinc-200 transition-[transform,box-shadow,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:text-white hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 motion-reduce:hover:translate-y-0"
+            >
+              All articles
+            </Link>
+          ) : null}
+        </section>
       </Container>
     </div>
   )

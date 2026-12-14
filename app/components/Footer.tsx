@@ -50,13 +50,6 @@ export function Footer() {
                 </a>
                 <span aria-hidden="true">·</span>
                 <span suppressHydrationWarning>&copy; {new Date().getFullYear()}</span>
-                <span aria-hidden="true">·</span>
-                <Link
-                  href="/projects"
-                  className="rounded-sm font-medium text-cyan-700 transition-[color] hover:text-cyan-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 dark:text-cyan-300 dark:hover:text-cyan-200 dark:focus-visible:outline-teal-400"
-                >
-                  The Work
-                </Link>
               </p>
             </div>
           </div>

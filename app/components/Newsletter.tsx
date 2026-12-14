@@ -60,10 +60,10 @@ export function Newsletter() {
     <form action={formAction}>
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Stay Up to Date</span>
+        <span className="ml-3">New articles by email</span>
       </h2>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Get notified when I publish something new, and unsubscribe at any time.
+        One email when I publish something. Unsubscribe any time.
       </p>
       {state.done ? (
         <p role="status" className="mt-6 text-sm font-medium text-teal-700 dark:text-teal-300">

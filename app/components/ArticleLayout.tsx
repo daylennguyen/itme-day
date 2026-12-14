@@ -40,7 +40,7 @@ export function ArticleLayout({
           className="group mb-8 inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition-[background-color,color,box-shadow] hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 lg:absolute lg:-top-1.5 lg:-left-16 lg:mb-0 lg:flex lg:h-10 lg:w-10 lg:items-center lg:justify-center lg:rounded-full lg:p-0 xl:-left-20 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:outline-teal-400"
         >
           <ArrowLeftIcon className="h-4 w-4 stroke-zinc-500 transition-[stroke] group-hover:stroke-zinc-700 dark:stroke-zinc-400 dark:group-hover:stroke-zinc-200" />
-          <span className="lg:hidden">{isBackToArticles ? 'All Articles' : 'Back'}</span>
+          <span className="lg:hidden">{isBackToArticles ? 'All articles' : 'Back'}</span>
         </Link>
         <article>
           <header className="flex flex-col">
