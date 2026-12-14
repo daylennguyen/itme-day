@@ -57,11 +57,7 @@ export function ScrollHero({ trackRef }: { trackRef: React.RefObject<HTMLElement
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
-      <CloudShader
-        progress={progress}
-        className="h-full w-full"
-        {...sky}
-      />
+      <CloudShader progress={progress} className="h-full w-full" {...sky} />
       {/* Keeps text and glass cards readable over bright clouds. */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/30 dark:from-black/30 dark:to-black/45" />
     </div>

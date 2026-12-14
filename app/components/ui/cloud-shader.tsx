@@ -41,11 +41,24 @@ export function CloudShader({
 }) {
   let canvasRef = useRef<HTMLCanvasElement>(null)
   // Props are read each frame through a ref, so changing them never rebuilds the GL context.
-  let props = useRef({ speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, stars, travel })
+  let props = useRef({
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+    sunColor,
+    stars,
+    travel,
+  })
   props.current = { speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, stars, travel }
   // A prop change (theme switch) needs a redraw even when scroll hasn't moved.
   let redraw = useRef<() => void>(() => {})
-  useEffect(() => redraw.current(), [cloudColor, skyTopColor, skyBottomColor, sunColor, stars, count])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these props are the redraw triggers.
+  useEffect(
+    () => redraw.current(),
+    [cloudColor, skyTopColor, skyBottomColor, sunColor, stars, count],
+  )
   let scrollDriven = progress !== undefined
 
   useEffect(() => {
