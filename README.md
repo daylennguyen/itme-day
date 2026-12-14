@@ -22,7 +22,7 @@ npm run dev
 
 ## Hero video
 
-The home page background is a scroll-scrubbed clip: an MP4 on desktop, a 180-frame WebP sequence on phones, and a still for reduced motion or Save-Data. It never autoplays. To replace the clip:
+The home page background is a scroll-scrubbed clip: an MP4 on desktop, a 180-frame WebP sequence on phones, and a still for Save-Data. It never autoplays. To replace the clip:
 
 ```sh
 scripts/encode-hero.sh path/to/clip.mp4

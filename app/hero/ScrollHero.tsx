@@ -4,7 +4,6 @@ import { Image } from '@/components/Image'
 import { useWavePause } from '@/components/WavePause'
 import { useHydrated } from '@/lib/useHydrated'
 import { ScrollTrigger, useGSAP } from '@/motion/gsap'
-import { useReducedMotion } from '@/motion/useReducedMotion'
 
 import { FRAMES_QUERY } from './heroAssets'
 import poster from './poster.png'
@@ -15,7 +14,6 @@ type Mode = 'still' | 'video' | 'frames'
 
 function useHeroMode(): Mode {
   let hydrated = useHydrated()
-  let reduceMotion = useReducedMotion()
   let [mode, setMode] = useState<Mode>('still')
 
   useEffect(() => {
@@ -23,7 +21,9 @@ function useHeroMode(): Mode {
     let saveData =
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
       true
-    if (reduceMotion || saveData) {
+    // The clip only moves when the reader scrolls, so it stays on under reduced motion
+    // (Windows with animations off reports reduced motion). Save-Data gets the still.
+    if (saveData) {
       setMode('still')
       return
     }
@@ -32,7 +32,7 @@ function useHeroMode(): Mode {
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
-  }, [hydrated, reduceMotion])
+  }, [hydrated])
 
   return mode
 }
@@ -40,7 +40,7 @@ function useHeroMode(): Mode {
 /**
  * The home page background: a fixed, full-screen clip that only moves when you scroll.
  * Scroll progress across `trackRef` (the whole home page) maps to a position in the clip.
- * Nothing autoplays; the poster is the first paint and the reduced-motion still.
+ * Nothing autoplays; the poster is the first paint and the Save-Data still.
  */
 export function ScrollHero({ trackRef }: { trackRef: React.RefObject<HTMLElement | null> }) {
   let mode = useHeroMode()

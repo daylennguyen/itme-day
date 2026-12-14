@@ -47,14 +47,13 @@ test('the hero video never autoplays', async ({ page, isMobile }) => {
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
 })
 
-test('reduced motion shows the still only', async ({ browser }) => {
+test('reduced motion still scrubs the hero', async ({ browser }) => {
+  // Scrubbing only follows the reader's scroll, so it stays on with reduced motion.
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await context.newPage()
   await page.goto('/')
   await page.waitForLoadState('load')
-  await page.waitForTimeout(500)
-  await expect(page.locator('video')).toHaveCount(0)
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('video, canvas')).toHaveCount(1)
   await context.close()
 })
 
