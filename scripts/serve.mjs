@@ -24,7 +24,13 @@ const types = {
 }
 
 function resolve(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '')
+  let decoded
+  try {
+    decoded = decodeURIComponent(urlPath)
+  } catch {
+    return null
+  }
+  const clean = normalize(decoded).replace(/^(\.\.[/\\])+/, '')
   for (const candidate of [clean, join(clean, 'index.html'), `${clean}.html`]) {
     const file = join(root, candidate)
     if (file.startsWith(root) && existsSync(file) && statSync(file).isFile()) return file
@@ -43,8 +49,15 @@ createServer((req, res) => {
   }
   const range = file && req.headers.range?.match(/bytes=(\d*)-(\d*)/)
   if (range) {
-    const start = range[1] ? Number(range[1]) : 0
-    const end = range[2] ? Number(range[2]) : size - 1
+    // bytes=a-b, bytes=a- or bytes=-n (last n bytes)
+    let start = range[1] ? Number(range[1]) : size - Number(range[2] || 0)
+    let end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1
+    if (!range[1] && !range[2]) start = 0
+    if (start < 0 || start > end || start >= size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` })
+      res.end()
+      return
+    }
     res.writeHead(206, {
       ...headers,
       'Content-Range': `bytes ${start}-${end}/${size}`,
