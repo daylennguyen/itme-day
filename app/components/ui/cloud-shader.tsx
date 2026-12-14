@@ -16,6 +16,7 @@ export function CloudShader({
   skyTopColor = '#3876ba',
   skyBottomColor = '#8cbfe8',
   sunColor = '#fff4e0',
+  stars = 0,
   progress,
   travel = 180,
   className,
@@ -29,6 +30,8 @@ export function CloudShader({
   skyTopColor?: string
   skyBottomColor?: string
   sunColor?: string
+  /** Star field strength, 0 (day) to 1 (night). */
+  stars?: number
   /** Scroll progress, 0..1. Leave out to animate with time. */
   progress?: React.RefObject<number>
   /** How far the clouds travel across the whole of `progress`, in shader time units. */
@@ -38,8 +41,11 @@ export function CloudShader({
 }) {
   let canvasRef = useRef<HTMLCanvasElement>(null)
   // Props are read each frame through a ref, so changing them never rebuilds the GL context.
-  let props = useRef({ speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, travel })
-  props.current = { speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, travel }
+  let props = useRef({ speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, stars, travel })
+  props.current = { speed, count, cloudColor, skyTopColor, skyBottomColor, sunColor, stars, travel }
+  // A prop change (theme switch) needs a redraw even when scroll hasn't moved.
+  let redraw = useRef<() => void>(() => {})
+  useEffect(() => redraw.current(), [cloudColor, skyTopColor, skyBottomColor, sunColor, stars, count])
   let scrollDriven = progress !== undefined
 
   useEffect(() => {
@@ -69,6 +75,7 @@ export function CloudShader({
       skyTop: gl.getUniformLocation(program, 'uSkyTop'),
       skyBottom: gl.getUniformLocation(program, 'uSkyBottom'),
       sun: gl.getUniformLocation(program, 'uSun'),
+      stars: gl.getUniformLocation(program, 'uStars'),
     }
 
     let width = 0
@@ -85,6 +92,9 @@ export function CloudShader({
       dirty = true
     }
     resize()
+    redraw.current = () => {
+      dirty = true
+    }
     let observer = new ResizeObserver(resize)
     observer.observe(canvas)
 
@@ -121,6 +131,7 @@ export function CloudShader({
       gl.uniform3fv(u.skyTop, hexToRgb(p.skyTopColor))
       gl.uniform3fv(u.skyBottom, hexToRgb(p.skyBottomColor))
       gl.uniform3fv(u.sun, hexToRgb(p.sunColor))
+      gl.uniform1f(u.stars, p.stars)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
@@ -200,6 +211,7 @@ uniform vec3 uCloud;
 uniform vec3 uSkyTop;
 uniform vec3 uSkyBottom;
 uniform vec3 uSun;
+uniform float uStars;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -240,6 +252,19 @@ void main() {
   vec2 sunPos = vec2(0.35 * aspect, 0.22 - 0.12 * uLift);
   float sun = exp(-length(p - sunPos) * 3.2);
   color += uSun * sun * 0.45;
+
+  // Stars: one per grid cell at most, twinkle phase fixed per star, sliding gently with scroll.
+  if (uStars > 0.0) {
+    vec2 sp = (p + vec2(uTime * 0.004, uLift * 0.06)) * 90.0;
+    vec2 cell = floor(sp);
+    float h = hash(cell);
+    vec2 offset = vec2(hash(cell + 7.1), hash(cell + 3.3)) - 0.5;
+    float dist = length(fract(sp) - 0.5 - offset * 0.7);
+    float size = mix(0.05, 0.14, hash(cell + 1.9));
+    float star = step(0.93, h) * smoothstep(size, 0.0, dist);
+    star *= 0.6 + 0.4 * sin(h * 600.0 + uTime * 0.8);
+    color += vec3(0.9, 0.93, 1.0) * star * uStars * smoothstep(0.15, 0.6, uv.y);
+  }
 
   // Cirrus: stretched, faint streaks high in the sky.
   float cirrus = fbm(vec2(p.x * 0.6 + uTime * 0.01, p.y * 6.0));

@@ -190,8 +190,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <div ref={trackRef}>
       <ScrollHero trackRef={trackRef} />
-      {/* The intro always sits on the dark clip, so it uses the dark palette in both themes. */}
-      <Container className="dark mt-9 flex min-h-[70svh] flex-col justify-end pb-[30svh]">
+      <Container className="mt-9 flex min-h-[70svh] flex-col justify-end pb-[30svh]">
         <div className="max-w-2xl">
           <SplitHeading className="font-display text-4xl font-medium tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100">
             Software development engineer building things for fun.
