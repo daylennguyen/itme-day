@@ -20,13 +20,9 @@ npm run dev
 | `npm test`          | Vitest                                                   |
 | `npm run test:e2e`  | Playwright smoke test against the built site             |
 
-## Hero video
+## Hero
 
-The home page background is a scroll-scrubbed clip: an MP4 on desktop, a 180-frame WebP sequence on phones, and a still for Save-Data. It never autoplays. To replace the clip:
-
-```sh
-scripts/encode-hero.sh path/to/clip.mp4
-```
+The home page background is a WebGL cloud shader (`app/components/ui/cloud-shader.tsx`, based on Aceternity UI's cloud-shader). Scroll progress drives the clouds, so nothing moves unless the reader scrolls; colours are set in `app/hero/ScrollHero.tsx`.
 
 ## Deploy (Vercel)
 
