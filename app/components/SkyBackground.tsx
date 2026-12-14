@@ -24,7 +24,7 @@ const SKIES = {
 
 /**
  * The site background on every page: a fixed, full-screen cloud shader that only moves when you
- * scroll. Scroll progress through the whole page drives the clouds. Nothing moves on its own, so it
+ * scroll. Scrolling down makes the clouds rise past, like falling through them. Nothing moves on its own, so it
  * stays on under reduced motion (Windows with animations off reports it).
  */
 export function SkyBackground() {
@@ -39,7 +39,8 @@ export function SkyBackground() {
       start: 0,
       end: 'max',
       onUpdate: (self) => {
-        progress.current = self.progress
+        // Viewport heights scrolled, so clouds pass at the same speed on short and long pages.
+        progress.current = self.scroll() / window.innerHeight
       },
     })
     return () => trigger.kill()

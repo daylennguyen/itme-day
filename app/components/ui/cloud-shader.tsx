@@ -18,7 +18,7 @@ export function CloudShader({
   sunColor = '#fff4e0',
   stars = 0,
   progress,
-  travel = 180,
+  travel = 1,
   className,
   children,
 }: {
@@ -32,9 +32,9 @@ export function CloudShader({
   sunColor?: string
   /** Star field strength, 0 (day) to 1 (night). */
   stars?: number
-  /** Scroll progress, 0..1. Leave out to animate with time. */
+  /** Scroll position (e.g. viewport heights scrolled). Leave out to animate with time. */
   progress?: React.RefObject<number>
-  /** How far the clouds travel across the whole of `progress`, in shader time units. */
+  /** Shader time per unit of `progress`. At 1, the nearest clouds rise ~1.6 screens per screen scrolled. */
   travel?: number
   className?: string
   children?: React.ReactNode
@@ -82,7 +82,6 @@ export function CloudShader({
     let u = {
       resolution: gl.getUniformLocation(program, 'uResolution'),
       time: gl.getUniformLocation(program, 'uTime'),
-      lift: gl.getUniformLocation(program, 'uLift'),
       count: gl.getUniformLocation(program, 'uCount'),
       cloud: gl.getUniformLocation(program, 'uCloud'),
       skyTop: gl.getUniformLocation(program, 'uSkyTop'),
@@ -119,13 +118,11 @@ export function CloudShader({
     let tick = (_time: number, deltaMs: number) => {
       let p = props.current
       let t: number
-      let lift = 0
       if (progress) {
         let target = progress.current ?? 0
         eased += (target - eased) * Math.min(1, deltaMs / 140)
         if (Math.abs(target - eased) < 1e-5) eased = target
         t = eased * p.travel * p.speed
-        lift = eased
       } else {
         clock += (deltaMs / 1000) * p.speed
         t = clock
@@ -138,7 +135,6 @@ export function CloudShader({
       gl.viewport(0, 0, width, height)
       gl.uniform2f(u.resolution, width, height)
       gl.uniform1f(u.time, t)
-      gl.uniform1f(u.lift, lift)
       gl.uniform1f(u.count, Math.max(1, Math.min(6, Math.round(p.count))))
       gl.uniform3fv(u.cloud, hexToRgb(p.cloudColor))
       gl.uniform3fv(u.skyTop, hexToRgb(p.skyTopColor))
@@ -222,7 +218,6 @@ precision mediump float;
 #endif
 uniform vec2 uResolution;
 uniform float uTime;
-uniform float uLift;
 uniform float uCount;
 uniform vec3 uCloud;
 uniform vec3 uSkyTop;
@@ -266,13 +261,13 @@ void main() {
 
   // Sky: gradient plus a warm glow low on the horizon.
   vec3 color = mix(uSkyBottom, uSkyTop, smoothstep(0.0, 1.0, uv.y));
-  vec2 sunPos = vec2(0.35 * aspect, 0.22 - 0.12 * uLift);
+  vec2 sunPos = vec2(0.35 * aspect, 0.22);
   float sun = exp(-length(p - sunPos) * 3.2);
   color += uSun * sun * 0.45;
 
-  // Stars: one per grid cell at most, twinkle phase fixed per star, sliding gently with scroll.
+  // Stars: one per grid cell at most, far away, so they rise only slightly with scroll.
   if (uStars > 0.0) {
-    vec2 sp = (p + vec2(uTime * 0.004, uLift * 0.06)) * 90.0;
+    vec2 sp = (p - vec2(0.0, uTime * 0.06)) * 90.0;
     vec2 cell = floor(sp);
     float h = hash(cell);
     vec2 offset = vec2(hash(cell + 7.1), hash(cell + 3.3)) - 0.5;
@@ -284,28 +279,29 @@ void main() {
   }
 
   // Cirrus: stretched, faint streaks high in the sky.
-  float cirrus = fbm(vec2(p.x * 0.6 + uTime * 0.01, p.y * 6.0));
-  color = mix(color, uCloud, smoothstep(0.55, 0.85, cirrus) * smoothstep(0.45, 1.0, uv.y) * 0.25);
+  float cirrus = fbm(vec2(p.x * 0.6, (p.y - uTime * 0.12) * 6.0));
+  color = mix(color, uCloud, smoothstep(0.55, 0.85, cirrus) * 0.18);
 
-  // Cloud layers, far to near. Near layers are larger, lower, faster: parallax as time moves.
+  // Cloud layers, far to near. Scrolling down moves every layer up the screen, near layers
+  // faster and larger, so it reads as falling past the clouds.
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
     if (fi >= uCount) break;
     float depth = (fi + 1.0) / 6.0;
-    float scale = mix(2.6, 0.9, depth);
-    float drift = uTime * mix(0.015, 0.09, depth);
-    float horizon = mix(0.62, 0.08, depth) + uLift * mix(0.05, 0.35, depth);
-    vec2 q = p * scale + vec2(drift, fi * 3.7);
-    q.y *= 1.6;
-    float d = fbm(q + fbm(q * 0.5 + drift * 0.3) * 0.8);
-    float band = smoothstep(horizon + 0.35, horizon - 0.1, uv.y);
-    float density = smoothstep(0.42, 0.75, d * mix(0.85, 1.1, band));
-    density *= mix(0.25, 1.0, band);
+    float scale = mix(2.8, 0.75, depth);
+    float rise = uTime * mix(0.25, 1.6, depth);
+    vec2 q = vec2(p.x + rise * 0.04, p.y - rise) * scale + vec2(fi * 5.3, fi * 3.7);
+    q.y *= 1.5;
+    float d = fbm(q + fbm(q * 0.5) * 0.8);
+    // Broad gaps between banks, so there is open sky to fall through.
+    float banks = smoothstep(0.5, 0.78, noise(q * 0.3 + fi * 1.7));
+    float edge = mix(0.06, 0.16, depth);
+    float density = smoothstep(0.56 - edge, 0.66 + edge, d) * banks;
     // Lit tops, shaded bellies, tinted by the sky so far layers sit back.
     float shade = smoothstep(0.45, 0.95, d);
     vec3 lit = mix(mix(uSkyBottom, uCloud, 0.55), uCloud + uSun * sun * 0.4, shade);
-    lit = mix(mix(uSkyTop, uSkyBottom, 0.5), lit, mix(0.55, 1.0, depth));
-    color = mix(color, lit, density * mix(0.55, 0.95, depth));
+    lit = mix(mix(uSkyTop, uSkyBottom, 0.5), lit, mix(0.5, 1.0, depth));
+    color = mix(color, lit, density * mix(0.35, 0.95, depth));
   }
 
   gl_FragColor = vec4(color, 1.0);
