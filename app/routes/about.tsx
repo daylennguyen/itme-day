@@ -95,6 +95,11 @@ export default function About() {
               <span translate="no">Gobby</span>, a dungeon master for solo Dungeons &amp; Dragons,
               and a React library of dice, coins, and wheels.
             </p>
+            <p>
+              Lately I also write about making images and video with AI: how to prompt for them,
+              give them references, and check the results before you trust them. Those notes are in
+              the <Link href="/articles">articles</Link>.
+            </p>
           </div>
         </div>
         <div className="lg:pl-20">
