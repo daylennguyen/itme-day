@@ -6,6 +6,7 @@ import { siteUrl } from '@/lib/seo'
 import { themeColor, themeScript } from '@/lib/theme'
 
 import type { Route } from './+types/root'
+import 'lenis/dist/lenis.css'
 import './styles/app.css'
 
 export const links: Route.LinksFunction = () => [

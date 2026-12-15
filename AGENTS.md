@@ -17,6 +17,7 @@ Agent notes for the personal site (itme.day). Vite + React Router 8 (framework m
 ## Rules
 
 - No autoplaying video anywhere. The sky background only moves with scroll, so it stays on under reduced motion (Windows with animations off reports reduced motion).
+- Lenis smooth scrolling also stays on under reduced motion (`respectReducedMotion: false`); it only follows the reader's input.
 - Every animation needs a reduced-motion version (`gsap.matchMedia` with `REDUCED_MOTION_QUERY`).
 - Pages must render fully in the prerendered HTML; read browser-only state (search params, media queries) after hydration.
 - No analytics.

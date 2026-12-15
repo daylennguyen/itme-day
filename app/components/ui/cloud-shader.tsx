@@ -6,7 +6,7 @@ import { gsap } from '@/motion/gsap'
 /**
  * Procedural clouds drawn by a WebGL fragment shader: layered fbm clouds over a sky gradient,
  * a soft sun glow and thin cirrus streaks. Same props as Aceternity's cloud-shader, plus
- * `progress`: when given, cloud movement follows that 0..1 value (scroll) instead of the clock,
+ * `progress`: when given, cloud movement follows that scroll position (any range) instead of the clock,
  * so nothing moves unless the reader scrolls.
  */
 export function CloudShader({
