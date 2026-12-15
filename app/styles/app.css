@@ -99,7 +99,7 @@ html.dark {
 }
 
 /* Readable plate for long copy. Frosted, but denser than chrome glass so
-   paragraphs keep contrast while the wave still tints the surface. */
+   paragraphs keep contrast while the sky still tints the surface. */
 .reading-wash {
   border-radius: 1.5rem;
   background-color: --alpha(var(--color-white) / 78%);
