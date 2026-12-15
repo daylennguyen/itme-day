@@ -1,5 +1,6 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { NavDirection } from '@/components/NavDirection'
 import { SkyBackground } from '@/components/SkyBackground'
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         Skip to Content
       </a>
       <SkyBackground />
+      <NavDirection />
       <div className="relative flex w-full flex-col pb-[env(safe-area-inset-bottom,0px)]">
         <Header />
         <main

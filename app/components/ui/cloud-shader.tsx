@@ -20,6 +20,7 @@ export function CloudShader({
   stars = 0,
   progress,
   travel = 1,
+  drift,
   className,
   children,
 }: {
@@ -37,6 +38,8 @@ export function CloudShader({
   progress?: React.RefObject<number>
   /** Shader time per unit of `progress`. At 1, the nearest clouds rise ~1.6 screens per screen scrolled. */
   travel?: number
+  /** Sideways offset in screen widths (positive moves clouds left); near layers move further than far ones. */
+  drift?: React.RefObject<number>
   className?: string
   children?: React.ReactNode
 }) {
@@ -89,6 +92,7 @@ export function CloudShader({
       skyBottom: gl.getUniformLocation(program, 'uSkyBottom'),
       sun: gl.getUniformLocation(program, 'uSun'),
       stars: gl.getUniformLocation(program, 'uStars'),
+      drift: gl.getUniformLocation(program, 'uDrift'),
     }
 
     let width = 0
@@ -114,6 +118,7 @@ export function CloudShader({
     // Scroll mode eases toward the scroll position so wheel steps glide instead of jumping.
     let eased = progress?.current ?? 0
     let lastDrawn = Number.NaN
+    let lastDrift = Number.NaN
     let clock = 0
 
     let tick = (_time: number, deltaMs: number) => {
@@ -128,8 +133,10 @@ export function CloudShader({
         clock += (deltaMs / 1000) * p.speed
         t = clock
       }
-      if (!dirty && t === lastDrawn) return
+      let d = drift?.current ?? 0
+      if (!dirty && t === lastDrawn && d === lastDrift) return
       lastDrawn = t
+      lastDrift = d
       dirty = false
       if (canvas) canvas.dataset.time = t.toFixed(3)
 
@@ -142,6 +149,7 @@ export function CloudShader({
       gl.uniform3fv(u.skyBottom, hexToRgb(p.skyBottomColor))
       gl.uniform3fv(u.sun, hexToRgb(p.sunColor))
       gl.uniform1f(u.stars, p.stars)
+      gl.uniform1f(u.drift, d)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
@@ -152,7 +160,7 @@ export function CloudShader({
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
     }
-  }, [progress])
+  }, [progress, drift])
 
   return (
     <div className={clsx('relative overflow-hidden', className)}>
@@ -218,6 +226,7 @@ uniform vec3 uSkyTop;
 uniform vec3 uSkyBottom;
 uniform vec3 uSun;
 uniform float uStars;
+uniform float uDrift;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -273,7 +282,7 @@ void main() {
   }
 
   // Cirrus: stretched, faint streaks high in the sky.
-  float cirrus = fbm(vec2(p.x * 0.6, (p.y - uTime * 0.12) * 6.0));
+  float cirrus = fbm(vec2((p.x + uDrift * 0.5) * 0.6, (p.y - uTime * 0.12) * 6.0));
   color = mix(color, uCloud, smoothstep(0.55, 0.85, cirrus) * 0.18);
 
   // Cloud layers, far to near. Scrolling down moves every layer up the screen, near layers
@@ -284,7 +293,7 @@ void main() {
     float depth = (fi + 1.0) / 6.0;
     float scale = mix(2.8, 0.75, depth);
     float rise = uTime * mix(0.25, 1.6, depth);
-    vec2 q = vec2(p.x + rise * 0.04, p.y - rise) * scale + vec2(fi * 5.3, fi * 3.7);
+    vec2 q = vec2(p.x + rise * 0.04 + uDrift * mix(0.35, 1.5, depth), p.y - rise) * scale + vec2(fi * 5.3, fi * 3.7);
     q.y *= 1.5;
     float d = fbm(q + fbm(q * 0.5) * 0.8);
     // Broad gaps between banks, so there is open sky to fall through.
