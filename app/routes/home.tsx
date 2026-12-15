@@ -18,6 +18,9 @@ import { SplitHeading } from '@/motion/SplitHeading'
 
 import type { Route } from './+types/home'
 
+// Enough to show what's new without turning the home page into the archive.
+const HOME_ARTICLE_COUNT = 4
+
 export async function loader() {
   return { articles: await getAllArticles() }
 }
@@ -179,6 +182,7 @@ function Resume() {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   let { articles } = loaderData
+  let recentArticles = articles.slice(0, HOME_ARTICLE_COUNT)
 
   return (
     <div>
@@ -232,37 +236,28 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <Resume />
           </Reveal>
         </div>
-        {/* Articles alternate sides on wide screens so the clip stays visible beside each one. */}
-        <section
-          aria-labelledby="home-articles"
-          className="dark mx-auto mt-28 max-w-xl lg:max-w-none"
-        >
+        <section aria-labelledby="home-articles" className="mx-auto mt-28 max-w-xl lg:max-w-none">
           <h2
             id="home-articles"
-            className="font-display text-3xl font-medium tracking-tight text-zinc-100 sm:text-4xl"
+            className="font-display text-3xl font-medium tracking-tight text-zinc-800 sm:text-4xl dark:text-zinc-100"
           >
-            Articles
+            Recent articles
           </h2>
-          <ol className="mt-10 flex flex-col gap-16 lg:gap-28">
-            {articles.map((article, index) => (
-              <li
-                key={article.slug}
-                className={
-                  index % 2 === 1 ? 'lg:ml-auto lg:w-[calc(50%-2rem)]' : 'lg:w-[calc(50%-2rem)]'
-                }
-              >
+          <ol className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-24">
+            {recentArticles.map((article, index) => (
+              <li key={article.slug}>
                 <Reveal>
                   <Article article={article} priority={index === 0} />
                 </Reveal>
               </li>
             ))}
           </ol>
-          {articles.length > 1 ? (
+          {articles.length > recentArticles.length ? (
             <Link
               href="/articles"
-              className="mt-16 inline-flex items-center rounded-full glass px-5 py-2.5 text-sm font-medium text-zinc-200 transition-[transform,box-shadow,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:text-white hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 motion-reduce:hover:translate-y-0"
+              className="mt-12 inline-flex items-center rounded-full glass px-5 py-2.5 text-sm font-medium text-zinc-800 transition-[transform,box-shadow,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-white/80 hover:text-zinc-950 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 motion-reduce:hover:translate-y-0 dark:text-zinc-200 dark:hover:border-white/30 dark:hover:text-white dark:focus-visible:outline-teal-400"
             >
-              All articles
+              All {articles.length} articles
             </Link>
           ) : null}
         </section>
