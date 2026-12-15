@@ -4,7 +4,6 @@ import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { Image, type ImageProps } from '@/components/Image'
 import Link from '@/components/Link'
-import { Photos } from '@/components/Photos'
 import { ProjectPoster } from '@/components/ProjectPoster'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
 import logoCodingWithKids from '@/images/logos/coding-with-kids.svg'
@@ -214,9 +213,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
       </Container>
-      <Reveal>
-        <Photos />
-      </Reveal>
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 items-start gap-8 lg:max-w-none lg:grid-cols-2 lg:gap-16 xl:gap-24">
           {gobby ? (
