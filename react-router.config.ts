@@ -10,7 +10,6 @@ export const prerenderPaths = [
   '/',
   '/about',
   '/articles',
-  '/projects',
   '/games',
   ...articleSlugs.map((slug) => `/articles/${slug}`),
   '/feed.xml',
