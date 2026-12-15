@@ -1,0 +1,16 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import poster from './poster.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-12-15',
+  title: 'daylen.net, my first personal site',
+  description: 'daylen.net was my first personal site. It is now archived, built on Gatsby and Netlify CMS.',
+  tags: ['side-projects'],
+  thumbnail: poster,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+daylen.net was my first personal site. It is now archived, built on Gatsby and Netlify CMS. You can still [visit the archive](https://rerun-daylennet.vercel.app/).

@@ -1,0 +1,31 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { FacePlates } from '@/components/FacePlates'
+
+import thumbnail from './thumbnail.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-13',
+  title: 'Two plates when the face has to hold',
+  description:
+    'A wide or moving shot keeps a face when one plate holds the body and another holds the head.',
+  tags: ['ai-images', 'references'],
+  thumbnail,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+A close portrait can hold a face from one picture. A wide shot, or a shot where the person moves, usually cannot. The head gets small, and the model fills it in from somewhere else.
+
+I split the person into two plates. One is the body as it has to stand or move in the shot. The other is the head, large enough that the face is the subject. The wide frame is told to take the pose from the body plate and the face from the head plate.
+
+<figure>
+  <FacePlates />
+  <figcaption>
+    The body plate carries the pose. The head plate carries the face. The wide
+    shot uses both.
+  </figcaption>
+</figure>
+
+One picture has to do too much when the face is a small part of the frame. Two pictures split the job.

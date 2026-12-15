@@ -1,15 +1,8 @@
-import path from "node:path";
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitest/config'
 
+// Unit tests only; e2e/ is run by Playwright.
 export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
-  },
-  test: {
-    environment: "node",
-    globals: true,
-    include: ["src/**/*.test.ts"],
-  },
-});
+  resolve: { alias: { '@': fileURLToPath(new URL('./app', import.meta.url)) } },
+  test: { include: ['app/**/*.test.ts'] },
+})

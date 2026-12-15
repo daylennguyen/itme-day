@@ -1,0 +1,90 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { Image } from '@/components/Image'
+import coinFlip from './coin-flip.png'
+import d20Roll from './d20-roll.png'
+import diceSlider from './dice-slider.png'
+import rngWheel from './rng-wheel.png'
+import roulette from './roulette.png'
+import textFx from './text-fx.png'
+import twentyOne from './twenty-one.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-10-22',
+  title: 'Dice, coins, wheels, and a D20',
+  description:
+    'rng-react-components is an open-source React and TypeScript library of RNG and gaming-inspired UI: dice, coins, wheels, and a D20 roller.',
+  tags: ['open-source', 'react', 'games'],
+  thumbnail: d20Roll,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+I like interfaces that can roll a die. I also like handing that interface to someone else as a component, with the source sitting in the open. That is [rng-react-components](https://github.com/itmedotday/rng-react-components): an open-source React and TypeScript library of RNG and gaming-inspired UI. Dice, coins, wheels, and a D20 roller.
+
+The pieces I reach for first are the ones that match how I play. `CoinFlip` is a click-to-flip coin. `DiceSlider` is a dice track with a target you can move. `RngWheel` is a spinning wheel. `D20Roll` is the twenty-sided die. The repository also includes roulette, a blackjack-style game of twenty-one, and `TextFx`, which renders RuneScape-style chat text with colours and effects. A coin flip can take an injected random source, and it uses `Math.random` when you do not pass one. I want the roll to stay visible in the code, and I want the component to stay readable.
+
+<figure>
+  <Image
+    src={coinFlip}
+    alt="CoinFlip Storybook demo showing a gold coin ready to flip"
+  />
+  <figcaption>CoinFlip in Storybook.</figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={diceSlider}
+    alt="DiceSlider Storybook demo with a sliding dice target on a track"
+  />
+  <figcaption>DiceSlider in Storybook.</figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={rngWheel}
+    alt="RngWheel Storybook demo with a colourful prize wheel"
+  />
+  <figcaption>RngWheel in Storybook.</figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={d20Roll}
+    alt="D20Roll Storybook demo showing a twenty-sided die"
+  />
+  <figcaption>D20Roll in Storybook.</figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={roulette}
+    alt="Roulette Storybook demo with a betting table and chip controls"
+    priority
+  />
+  <figcaption>
+    Roulette in Storybook ([default
+    story](https://itmedotday.github.io/rng-react-components/?path=/story/components-roulette--default)).
+  </figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={twentyOne}
+    alt="TwentyOne Storybook demo with a blackjack-style table"
+  />
+  <figcaption>TwentyOne in Storybook.</figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={textFx}
+    alt="TextFx Storybook demo with styled chat-colour text"
+  />
+  <figcaption>TextFx in Storybook.</figcaption>
+</figure>
+
+The package is on npm as [`@itme.day/rng-react-components`](https://www.npmjs.com/package/@itme.day/rng-react-components), under the MIT license. Interactive stories are published on [GitHub Pages](https://itmedotday.github.io/rng-react-components/). The code is the part I care about most. I like clean code: boring in the best way, and easy for the next person (often future me) to pick up. A little library of dice is a good place to practice that.
+
+I live in Seattle. I studied computer science at the University of Washington Tacoma, and I build software at GoDaddy. This library is one of the small, useful things I tinker with, next to the rest of what lives at [itme.day](https://itme.day). If you need a coin, a wheel, or a twenty-sided die in a React app, the [repository](https://github.com/itmedotday/rng-react-components) is yours to read.

@@ -1,0 +1,47 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { Image } from '@/components/Image'
+import scriptVsRender from '../../../md/learnings/media/CS-2026-11-03-staging-divergence/fig01_staging_divergence.jpg'
+import twoPass from '../../../md/learnings/media/CS-2026-11-03-staging-divergence/fig02_two_pass_flow.jpg'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-11-13',
+  title: 'Check the blocking before you polish the clip',
+  description:
+    'A sharp generated clip can still be the wrong shot. Standing versus seated, and one prop versus two, decide whether it can carry the beat.',
+  tags: ['ai-video', 'blocking'],
+  thumbnail: scriptVsRender,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+The shot needed someone standing. A mirror. A weight in each hand. The other person caught in the reflection, then a turn, and both weights dropped.
+
+The clip that came back was easy to like. Sharp, lit, a body that held together. It was also sitting down. One weight, a bench, no mirror beat. I could not cut it as the shot I had written, so I threw it out.
+
+<figure>
+  <Image
+    src={scriptVsRender}
+    alt="Stick-figure diagram. Left: a person standing at a mirror with a weight in each hand. Right: the same person seated on a bench curling one weight, marked as a staging miss."
+    priority
+  />
+  <figcaption>
+    The written staging is on the left. The render is on the right. The second
+    picture cannot play the beat.
+  </figcaption>
+</figure>
+
+I look at blocking before I look at polish. Standing or seated. How many things are in the hands. Where the eyes go. The action the next cut needs. If those are wrong, the resolution does not matter.
+
+When the room is part of the beat, I stop asking one pass to invent the room and the acting. I make the empty room, then the blocking, then the generative pass. The model is filling in a layout I can check.
+
+<figure>
+  <Image
+    src={twoPass}
+    alt="Three-step diagram: an empty stone room, then the same room with two silhouettes for blocking, then a detailed generated version of that layout."
+  />
+  <figcaption>Empty room, then blocking, then the generative pass.</figcaption>
+</figure>
+
+A clip can look finished and still be the wrong shot.
