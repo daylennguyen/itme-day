@@ -5,30 +5,39 @@ import { gsap } from '@/motion/gsap'
 type Beam = {
   /** Horizontal position, % of the viewport width. */
   x: number
-  /** Scroll progress (0..1) at which the beam starts falling from above the page top. */
+  /** Scroll progress (0..1) at which the beam drops in from above the viewport. */
   start: number
+  /** Scroll progress at which it hits the bottom of the viewport and bursts. */
+  end: number
   /** Beam length in px. */
   length: number
 }
 
+// Staggered windows across the whole page, so there is always a beam or two falling and
+// bursts keep happening on the way down, with the last ones landing as the page ends.
 const BEAMS: Beam[] = [
-  { x: 4, start: 0, length: 56 },
-  { x: 13, start: 0.35, length: 40 },
-  { x: 24, start: 0.1, length: 88 },
-  { x: 35, start: 0.55, length: 48 },
-  { x: 47, start: 0.2, length: 72 },
-  { x: 58, start: 0.65, length: 40 },
-  { x: 69, start: 0.05, length: 96 },
-  { x: 80, start: 0.45, length: 52 },
-  { x: 91, start: 0.25, length: 80 },
+  { x: 6, start: 0, end: 0.16, length: 56 },
+  { x: 71, start: 0.04, end: 0.22, length: 96 },
+  { x: 24, start: 0.1, end: 0.3, length: 80 },
+  { x: 88, start: 0.18, end: 0.36, length: 48 },
+  { x: 45, start: 0.24, end: 0.44, length: 72 },
+  { x: 13, start: 0.32, end: 0.5, length: 40 },
+  { x: 60, start: 0.38, end: 0.58, length: 88 },
+  { x: 35, start: 0.46, end: 0.64, length: 48 },
+  { x: 80, start: 0.52, end: 0.72, length: 64 },
+  { x: 4, start: 0.6, end: 0.78, length: 72 },
+  { x: 52, start: 0.66, end: 0.86, length: 56 },
+  { x: 93, start: 0.72, end: 0.9, length: 80 },
+  { x: 28, start: 0.78, end: 0.96, length: 64 },
+  { x: 66, start: 0.84, end: 0.99, length: 48 },
 ]
 
 /**
- * Thin beams of light that fall down the page as you scroll and burst into sparks when they hit
- * the very bottom of the page. Like the clouds, nothing moves on its own: each beam's place on
- * the page follows scroll progress, starting at its own point and landing on the page floor
- * exactly when the reader reaches the end. Scrolling back up lifts them again. Being input-driven,
- * it stays on under reduced motion (Windows with animations off reports it).
+ * Thin beams of light that fall faster than the page scrolls and burst into sparks when they
+ * hit the bottom of the screen, then vanish. Like the clouds, nothing moves on its own: each
+ * beam follows scroll progress through its own window, the last landing as the page ends.
+ * Scrolling back up brings them back. Being input-driven, it stays on under reduced motion
+ * (Windows with animations off reports it).
  */
 export function BackgroundBeamsWithCollision() {
   let layerRef = useRef<HTMLDivElement>(null)
@@ -38,7 +47,8 @@ export function BackgroundBeamsWithCollision() {
     if (!layer) return
     let beams = [...layer.querySelectorAll<HTMLElement>('[data-beam]')]
     let landed = BEAMS.map(() => false)
-    let last = Number.NaN
+    let last = ""
+    let primed = false
 
     let explode = (beam: Beam, floor: number) => {
       let spark = document.createElement('div')
@@ -78,26 +88,27 @@ export function BackgroundBeamsWithCollision() {
       let pageHeight = document.documentElement.scrollHeight
       let maxScroll = pageHeight - window.innerHeight
       let scroll = window.scrollY
-      let key = scroll * 1e6 + pageHeight
+      let key = `${scroll}:${pageHeight}:${window.innerHeight}`
       if (key === last) return
       last = key
       let progress = maxScroll > 0 ? Math.min(1, Math.max(0, scroll / maxScroll)) : 0
-      // The page floor, in viewport coordinates (it reaches the viewport bottom at progress 1).
-      let floor = pageHeight - scroll
 
       BEAMS.forEach((beam, index) => {
         let el = beams[index]
         if (!el) return
-        let t = Math.min(1, Math.max(0, (progress - beam.start) / (1 - beam.start)))
-        // Position on the page: from just above the top to resting on the floor.
-        let pageY = -beam.length + t * pageHeight
-        el.style.transform = `translate3d(0, ${pageY - scroll}px, 0)`
-        el.style.opacity = t > 0 ? '1' : '0'
+        let t = (progress - beam.start) / (beam.end - beam.start)
+        let falling = t > 0 && t < 1
+        // Screen position: from just above the top to resting on the bottom edge at t = 1.
+        let y = -beam.length + Math.min(1, Math.max(0, t)) * window.innerHeight
+        el.style.transform = `translate3d(0, ${y}px, 0)`
+        el.style.opacity = falling ? '1' : '0'
 
-        let atFloor = t >= 1
-        if (atFloor && !landed[index]) explode(beam, floor)
-        landed[index] = atFloor
+        let hit = t >= 1
+        // No bursts for beams already past on the first frame (e.g. a reload halfway down).
+        if (hit && !landed[index] && primed) explode(beam, window.innerHeight)
+        landed[index] = hit
       })
+      primed = true
     }
 
     tick()
