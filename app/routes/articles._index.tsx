@@ -37,7 +37,7 @@ function Article({ article, priority = false }: { article: ArticleWithSlug; prio
           <Card.Title href={`/articles/${article.slug}`}>{article.title}</Card.Title>
           <ArticleTags tags={article.tags} linked className="mt-3" />
           <Card.Description>{article.description}</Card.Description>
-          <Card.Cta tone="teal">Read Article</Card.Cta>
+          <Card.Cta tone="teal">Read article</Card.Cta>
         </div>
       </Card>
       <Card.Eyebrow
@@ -125,7 +125,7 @@ export default function ArticlesIndex({ loaderData }: Route.ComponentProps) {
                 href="/articles"
                 className="mt-4 inline-flex rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition-[background-color] hover:bg-teal-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500"
               >
-                Show All Articles
+                Show all articles
               </Link>
             </div>
           )}

@@ -4,20 +4,21 @@ Agent notes for the personal site (itme.day). Vite + React Router 8 (framework m
 
 ## Layout
 
-| Path                                | Role                                                                                |
-| ----------------------------------- | ----------------------------------------------------------------------------------- |
-| `app/routes.ts`                     | Route table; every route is prerendered (see `react-router.config.ts`)              |
-| `app/routes/`                       | Route modules (`loader` runs at build time, `meta` sets SEO)                        |
-| `app/components/`                   | UI components                                                                       |
-| `app/motion/`                       | `MotionProvider` (Lenis driven by `gsap.ticker`), presets, `Reveal`, `SplitHeading` |
-| `app/hero/`                         | Scroll-scrubbed hero: MP4 on desktop, WebP frames on phones, still for Save-Data    |
-| `content/articles/<slug>/index.mdx` | Published MDX articles                                                              |
-| `api/subscribe.ts`                  | Vercel Function for the newsletter (Resend)                                         |
-| `public/hero/`                      | Hero video and frames; regenerate with `scripts/encode-hero.sh`                     |
+| Path                                                    | Role                                                                                |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `app/routes.ts`                                         | Route table; every route is prerendered (see `react-router.config.ts`)              |
+| `app/routes/`                                           | Route modules (`loader` runs at build time, `meta` sets SEO)                        |
+| `app/components/`                                       | UI components                                                                       |
+| `app/motion/`                                           | `MotionProvider` (Lenis driven by `gsap.ticker`), presets, `Reveal`, `SplitHeading` |
+| `app/components/SkyBackground.tsx`                      | Site background on every page: scroll-driven cloud sky, day/night by theme          |
+| `app/components/ui/background-beams-with-collision.tsx` | Scroll-driven light beams that fall to the page bottom and burst                    |
+| `content/articles/<slug>/index.mdx`                     | Published MDX articles                                                              |
+| `api/subscribe.ts`                                      | Vercel Function for the newsletter (Resend)                                         |
 
 ## Rules
 
-- No autoplaying video anywhere. The hero only moves with scroll, so it stays on under reduced motion (Windows with animations off reports reduced motion); only Save-Data gets the still.
+- No autoplaying video anywhere. The sky background only moves with scroll, so it stays on under reduced motion (Windows with animations off reports reduced motion).
+- Lenis smooth scrolling also stays on under reduced motion (`respectReducedMotion: false`); it only follows the reader's input.
 - Every animation needs a reduced-motion version (`gsap.matchMedia` with `REDUCED_MOTION_QUERY`).
 - Pages must render fully in the prerendered HTML; read browser-only state (search params, media queries) after hydration.
 - No analytics.

@@ -98,23 +98,8 @@ html.dark {
   }
 }
 
-/* Background gradient palette — light = soft indigo/violet pastel, dark = deep indigo→violet→cyan. */
-:root {
-  --wave-bg-from: #e0e7ff; /* indigo-100 */
-  --wave-bg-to: #ddd6fe; /* violet-200 */
-  --wave-via: #a78bfa; /* violet-400 */
-  --wave-to: #67e8f9; /* cyan-300 */
-}
-
-.dark {
-  --wave-bg-from: #1a1033;
-  --wave-bg-to: #12081f;
-  --wave-via: #7c3aed; /* violet-600 */
-  --wave-to: #22d3ee; /* cyan-400 */
-}
-
 /* Readable plate for long copy. Frosted, but denser than chrome glass so
-   paragraphs keep contrast while the wave still tints the surface. */
+   paragraphs keep contrast while the sky still tints the surface. */
 .reading-wash {
   border-radius: 1.5rem;
   background-color: --alpha(var(--color-white) / 78%);

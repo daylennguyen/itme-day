@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  arrangeProjects,
-  isDefaultLibraryView,
-  type PlayedTitle,
-  partitionLibrary,
-  recentHero,
-} from './library'
+import { isDefaultLibraryView, type PlayedTitle, partitionLibrary, recentHero } from './library'
 
 function title(partial: Partial<PlayedTitle> & Pick<PlayedTitle, 'appid' | 'name'>): PlayedTitle {
   return {
@@ -69,17 +63,5 @@ describe('isDefaultLibraryView', () => {
         sort: 'playtime',
       }),
     ).toBe(false)
-  })
-})
-
-describe('arrangeProjects', () => {
-  it('puts Gobby alone on the first row', () => {
-    const { lead, rest } = arrangeProjects([
-      { name: 'rng-react-components' },
-      { name: 'Gobby' },
-      { name: 'CKTree' },
-    ])
-    expect(lead?.name).toBe('Gobby')
-    expect(rest.map((project) => project.name)).toEqual(['rng-react-components', 'CKTree'])
   })
 })

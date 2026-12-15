@@ -5,7 +5,6 @@ import { flushSync } from 'react-dom'
 import { Container } from '@/components/Container'
 import { Image } from '@/components/Image'
 import Link from '@/components/Link'
-import { WavePauseButton } from '@/components/WavePause'
 import avatarImage from '@/images/avatar.jpg'
 import { usePathname } from '@/lib/navigation'
 import { type Theme, useTheme } from '@/lib/theme'
@@ -130,7 +129,6 @@ function MobileNavigation(props: React.ComponentPropsWithoutRef<typeof Popover>)
             <MobileNavItem href="/">Home</MobileNavItem>
             <MobileNavItem href="/about">About</MobileNavItem>
             <MobileNavItem href="/articles">Articles</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
             <MobileNavItem href="/games">Games</MobileNavItem>
           </ul>
         </nav>
@@ -170,7 +168,6 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
       <ul className="flex rounded-full glass px-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">
         <NavItem href="/about">About</NavItem>
         <NavItem href="/articles">Articles</NavItem>
-        <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/games">Games</NavItem>
       </ul>
     </nav>
@@ -428,7 +425,6 @@ export function Header() {
               </div>
               <div className="flex justify-end md:flex-1">
                 <div className="pointer-events-auto flex items-center gap-2">
-                  <WavePauseButton />
                   <ThemeToggle />
                 </div>
               </div>

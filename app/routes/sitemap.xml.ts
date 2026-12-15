@@ -1,7 +1,7 @@
 import { getAllArticles } from '@/lib/articles'
 import { absoluteUrl } from '@/lib/seo'
 
-const pages = ['/', '/about', '/articles', '/projects', '/games']
+const pages = ['/', '/about', '/articles', '/games']
 
 export async function loader() {
   let articles = await getAllArticles()

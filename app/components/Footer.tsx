@@ -38,7 +38,6 @@ export function Footer() {
               >
                 <NavLink href="/about">About</NavLink>
                 <NavLink href="/articles">Articles</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/games">Games</NavLink>
               </nav>
               <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
@@ -50,13 +49,6 @@ export function Footer() {
                 </a>
                 <span aria-hidden="true">·</span>
                 <span suppressHydrationWarning>&copy; {new Date().getFullYear()}</span>
-                <span aria-hidden="true">·</span>
-                <Link
-                  href="/projects"
-                  className="rounded-sm font-medium text-cyan-700 transition-[color] hover:text-cyan-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 dark:text-cyan-300 dark:hover:text-cyan-200 dark:focus-visible:outline-teal-400"
-                >
-                  The Work
-                </Link>
               </p>
             </div>
           </div>

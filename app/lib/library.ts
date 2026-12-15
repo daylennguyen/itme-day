@@ -5,10 +5,6 @@ export type PlayedTitle = {
   playtime2WeeksHours?: number
 }
 
-export type NamedProject = {
-  name: string
-}
-
 /** Hours below this stay out of the games hero. */
 export const SPOTLIGHT_MIN_HOURS = 1
 
@@ -37,10 +33,4 @@ export function partitionLibrary<T>(games: readonly T[], collapseRest: boolean) 
     visible: games.slice(1, VISIBLE_LIBRARY_COUNT),
     hidden: games.slice(VISIBLE_LIBRARY_COUNT),
   }
-}
-
-export function arrangeProjects<T extends NamedProject>(projects: readonly T[]) {
-  const lead = projects.find((project) => project.name === 'Gobby') ?? null
-  const rest = projects.filter((project) => project.name !== 'Gobby')
-  return { lead, rest }
 }
