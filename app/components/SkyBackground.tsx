@@ -5,7 +5,7 @@ import { useTheme } from '@/lib/theme'
 import { ScrollTrigger } from '@/motion/gsap'
 
 /** Light theme: a clear day. Dark theme: night with stars and moonlit clouds. */
-const SKIES = {
+export const SKIES = {
   light: {
     skyTopColor: '#2f6fb8',
     skyBottomColor: '#a8d3f2',

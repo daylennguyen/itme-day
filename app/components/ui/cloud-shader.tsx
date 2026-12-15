@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { useEffect, useRef } from 'react'
 
+import { hexToRgb } from '@/lib/sky'
 import { gsap } from '@/motion/gsap'
 
 /**
@@ -166,13 +167,6 @@ export function CloudShader({
       {children ? <div className="relative">{children}</div> : null}
     </div>
   )
-}
-
-function hexToRgb(hex: string): [number, number, number] {
-  let value = hex.replace('#', '')
-  if (value.length === 3) value = [...value].map((c) => c + c).join('')
-  let n = Number.parseInt(value, 16)
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
 }
 
 function createProgram(gl: WebGLRenderingContext, vertex: string, fragment: string) {

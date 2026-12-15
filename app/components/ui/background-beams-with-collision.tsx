@@ -1,21 +1,11 @@
 import { useEffect, useRef } from 'react'
 
+import { type Beam, beamFrame, scrollProgress } from '@/lib/sky'
 import { gsap } from '@/motion/gsap'
-
-type Beam = {
-  /** Horizontal position, % of the viewport width. */
-  x: number
-  /** Scroll progress (0..1) at which the beam drops in from above the viewport. */
-  start: number
-  /** Scroll progress at which it hits the bottom of the viewport and bursts. */
-  end: number
-  /** Beam length in px. */
-  length: number
-}
 
 // Staggered windows across the whole page, so there is always a beam or two falling and
 // bursts keep happening on the way down, with the last ones landing as the page ends.
-const BEAMS: Beam[] = [
+export const BEAMS: Beam[] = [
   { x: 6, start: 0, end: 0.16, length: 56 },
   { x: 71, start: 0.04, end: 0.22, length: 96 },
   { x: 24, start: 0.1, end: 0.3, length: 80 },
@@ -86,24 +76,19 @@ export function BackgroundBeamsWithCollision() {
 
     let tick = () => {
       let pageHeight = document.documentElement.scrollHeight
-      let maxScroll = pageHeight - window.innerHeight
       let scroll = window.scrollY
       let key = `${scroll}:${pageHeight}:${window.innerHeight}`
       if (key === last) return
       last = key
-      let progress = maxScroll > 0 ? Math.min(1, Math.max(0, scroll / maxScroll)) : 0
+      let progress = scrollProgress(scroll, pageHeight, window.innerHeight)
 
       BEAMS.forEach((beam, index) => {
         let el = beams[index]
         if (!el) return
-        let t = (progress - beam.start) / (beam.end - beam.start)
-        let falling = t > 0 && t < 1
-        // Screen position: from just above the top to resting on the bottom edge at t = 1.
-        let y = -beam.length + Math.min(1, Math.max(0, t)) * window.innerHeight
+        let { y, visible, hit } = beamFrame(beam, progress, window.innerHeight)
         el.style.transform = `translate3d(0, ${y}px, 0)`
-        el.style.opacity = falling ? '1' : '0'
+        el.style.opacity = visible ? '1' : '0'
 
-        let hit = t >= 1
         // No bursts for beams already past on the first frame (e.g. a reload halfway down).
         if (hit && !landed[index] && primed) explode(beam, window.innerHeight)
         landed[index] = hit
