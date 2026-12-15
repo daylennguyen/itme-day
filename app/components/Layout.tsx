@@ -1,6 +1,7 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { SkyBackground } from '@/components/SkyBackground'
+import { BackgroundBeamsWithCollision } from '@/components/ui/background-beams-with-collision'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         Skip to Content
       </a>
       <SkyBackground />
+      <BackgroundBeamsWithCollision />
       <div className="relative flex w-full flex-col pb-[env(safe-area-inset-bottom,0px)]">
         <Header />
         <main
