@@ -1,5 +1,7 @@
 # itme.day
 
+> **Source of truth:** `daylennguyen/daylen-net` is the canonical codebase for itme.day. Do not develop here. Vercel project `daylen-net` deploys its `main` to itme.day and daylen.net. This repo (`itme-day`) is a legacy mirror and takes no new work. The previous Next.js site lives on branch `backup/old-site`.
+
 Daylen Nguyen's portfolio. Vite + React Router 8 (prerendered, no server), TypeScript, Tailwind 4, GSAP + ScrollTrigger, Lenis.
 
 ## Develop

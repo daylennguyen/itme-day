@@ -1,5 +1,7 @@
 # AGENTS.md — itme.day
 
+> **Source of truth:** `daylennguyen/daylen-net` is the canonical codebase for itme.day. Do not develop here. Vercel project `daylen-net` deploys its `main` to itme.day and daylen.net. This repo (`itme-day`) is a legacy mirror and takes no new work. The previous Next.js site lives on branch `backup/old-site`.
+
 Agent notes for the personal site (itme.day). Vite + React Router 8 (framework mode, `ssr: false` + prerender), TypeScript (strict), Tailwind 4, GSAP + ScrollTrigger, Lenis.
 
 ## Layout
