@@ -4,7 +4,6 @@ const pages = [
   { path: '/', heading: /building things for fun/i },
   { path: '/about', heading: /.+/ },
   { path: '/articles', heading: /.+/ },
-  { path: '/projects', heading: /.+/ },
   { path: '/games', heading: /.+/ },
 ]
 

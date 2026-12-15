@@ -5,7 +5,6 @@ export default [
   route('about', 'routes/about.tsx'),
   route('articles', 'routes/articles._index.tsx'),
   route('articles/:slug', 'routes/articles.$slug.tsx'),
-  route('projects', 'routes/projects.tsx'),
   route('games', 'routes/games.tsx'),
   route('feed.xml', 'routes/feed.xml.ts'),
   route('sitemap.xml', 'routes/sitemap.xml.ts'),

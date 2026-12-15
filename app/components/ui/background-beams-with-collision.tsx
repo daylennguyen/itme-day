@@ -47,7 +47,7 @@ export function BackgroundBeamsWithCollision() {
     if (!layer) return
     let beams = [...layer.querySelectorAll<HTMLElement>('[data-beam]')]
     let landed = BEAMS.map(() => false)
-    let last = ""
+    let last = ''
     let primed = false
 
     let explode = (beam: Beam, floor: number) => {

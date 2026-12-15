@@ -129,7 +129,6 @@ function MobileNavigation(props: React.ComponentPropsWithoutRef<typeof Popover>)
             <MobileNavItem href="/">Home</MobileNavItem>
             <MobileNavItem href="/about">About</MobileNavItem>
             <MobileNavItem href="/articles">Articles</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
             <MobileNavItem href="/games">Games</MobileNavItem>
           </ul>
         </nav>
@@ -169,7 +168,6 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
       <ul className="flex rounded-full glass px-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">
         <NavItem href="/about">About</NavItem>
         <NavItem href="/articles">Articles</NavItem>
-        <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/games">Games</NavItem>
       </ul>
     </nav>
