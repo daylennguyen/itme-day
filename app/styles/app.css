@@ -36,6 +36,47 @@
 ::view-transition-new(.page-fade) {
   animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade;
 }
+
+/* Page changes between sections: content slides the same way the clouds drift (set by
+   NavDirection before the transition starts). Skipped under reduced motion, which keeps the fade. */
+@keyframes vt-out-forward {
+  to {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+@keyframes vt-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+@keyframes vt-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+@keyframes vt-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nav="forward"]::view-transition-old(.page-fade) {
+    animation: 220ms ease-in both vt-out-forward;
+  }
+  html[data-nav="forward"]::view-transition-new(.page-fade) {
+    animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both vt-in-forward;
+  }
+  html[data-nav="back"]::view-transition-old(.page-fade) {
+    animation: 220ms ease-in both vt-out-back;
+  }
+  html[data-nav="back"]::view-transition-new(.page-fade) {
+    animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both vt-in-back;
+  }
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
