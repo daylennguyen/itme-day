@@ -1,22 +1,17 @@
-import { useRef } from 'react'
 import { ArticleTags } from '@/components/ArticleTags'
 import { ArticleThumbnail } from '@/components/ArticleThumbnail'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { Image, type ImageProps } from '@/components/Image'
 import Link from '@/components/Link'
-import { Photos } from '@/components/Photos'
 import { ProjectPoster } from '@/components/ProjectPoster'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
-import { ScrollHero } from '@/hero/ScrollHero'
 import logoCodingWithKids from '@/images/logos/coding-with-kids.svg'
 import logoComcast from '@/images/logos/comcast.svg'
 import logoEarthEconomics from '@/images/logos/earth-economics.svg'
 import logoGoDaddy from '@/images/logos/godaddy.svg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import { arrangeProjects } from '@/lib/library'
-import { projects } from '@/lib/projects'
 import { pageMeta, personJsonLd } from '@/lib/seo'
 import { Reveal } from '@/motion/Reveal'
 import { SplitHeading } from '@/motion/SplitHeading'
@@ -184,14 +179,10 @@ function Resume() {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   let { articles } = loaderData
-  let gobby = arrangeProjects(projects).lead
-  let trackRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div ref={trackRef}>
-      <ScrollHero trackRef={trackRef} />
-      {/* The intro always sits on the dark clip, so it uses the dark palette in both themes. */}
-      <Container className="dark mt-9 flex min-h-[70svh] flex-col justify-end pb-[30svh]">
+    <div>
+      <Container className="mt-9 flex min-h-[70svh] flex-col justify-end pb-[30svh]">
         <div className="max-w-2xl">
           <SplitHeading className="font-display text-4xl font-medium tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100">
             Software development engineer building things for fun.
@@ -219,26 +210,24 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
       </Container>
-      <Reveal>
-        <Photos />
-      </Reveal>
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 items-start gap-8 lg:max-w-none lg:grid-cols-2 lg:gap-16 xl:gap-24">
-          {gobby ? (
-            <Reveal>
-              <Card as="article" surface="glass">
-                <ProjectPoster name={gobby.poster} featured />
-                <h2
-                  translate="no"
-                  className="mt-6 text-base font-semibold tracking-tight text-balance text-zinc-800 transition-[color] duration-300 group-hover:text-zinc-950 dark:text-zinc-100 dark:group-hover:text-white"
-                >
-                  <Card.Link href={gobby.href}>{gobby.name}</Card.Link>
-                </h2>
-                <Card.Description>{gobby.description}</Card.Description>
-                <Card.Cta tone="cyan">Open Gobby</Card.Cta>
-              </Card>
-            </Reveal>
-          ) : null}
+          <Reveal>
+            <Card as="article" surface="glass">
+              <ProjectPoster name="gobby" featured />
+              <h2
+                translate="no"
+                className="mt-6 text-base font-semibold tracking-tight text-balance text-zinc-800 transition-[color] duration-300 group-hover:text-zinc-950 dark:text-zinc-100 dark:group-hover:text-white"
+              >
+                <Card.Link href="/articles/building-gobby">Gobby</Card.Link>
+              </h2>
+              <Card.Description>
+                An AI dungeon master for solo Dungeons &amp; Dragons. It rolls the dice and keeps
+                the scene moving.
+              </Card.Description>
+              <Card.Cta tone="cyan">Read about Gobby</Card.Cta>
+            </Card>
+          </Reveal>
           <Reveal>
             <Resume />
           </Reveal>

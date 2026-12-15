@@ -1,0 +1,16 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import poster from './poster.png'
+
+export const article = {
+  author: 'Daylen Nguyen',
+  date: '2026-12-15',
+  title: 'itme.day, the hub for my experiments',
+  description: 'itme.day is the hub where my current experiments live.',
+  tags: ['side-projects'],
+  thumbnail: poster,
+}
+
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+[itme.day](https://itme.day) is the hub where my current experiments live.

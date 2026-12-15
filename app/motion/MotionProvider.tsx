@@ -34,6 +34,19 @@ function RouteScrollReset() {
   return null
 }
 
+/**
+ * Smooth scrolling on every page. Lower `lerp` = longer glide (Lenis default is 0.1).
+ * Scrolling only follows the reader's input, so it stays smooth under reduced motion too:
+ * Windows with animations off reports reduced motion.
+ */
+const LENIS_OPTIONS = {
+  autoRaf: false,
+  anchors: true,
+  lerp: 0.075,
+  smoothWheel: true,
+  respectReducedMotion: false,
+}
+
 /** One frame loop for the whole site: GSAP's ticker drives Lenis, Lenis drives ScrollTrigger. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   let lenisRef = useRef<LenisRef>(null)
@@ -57,7 +70,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, anchors: true }}>
+    <ReactLenis root ref={lenisRef} options={LENIS_OPTIONS}>
       <ScrollTriggerSync />
       <RouteScrollReset />
       {children}

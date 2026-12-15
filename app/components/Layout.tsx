@@ -1,18 +1,19 @@
 import { Footer } from '@/components/Footer'
-import { GeminiWave } from '@/components/GeminiWave'
 import { Header } from '@/components/Header'
-import { WavePauseProvider } from '@/components/WavePause'
+import { SkyBackground } from '@/components/SkyBackground'
+import { BackgroundBeamsWithCollision } from '@/components/ui/background-beams-with-collision'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <WavePauseProvider>
+    <>
       <a
         href="#main"
         className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-[calc(env(safe-area-inset-top,0px)+0.75rem)] focus-visible:left-4 focus-visible:z-[60] focus-visible:rounded-full focus-visible:bg-teal-500 focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Skip to Content
       </a>
-      <GeminiWave />
+      <SkyBackground />
+      <BackgroundBeamsWithCollision />
       <div className="relative flex w-full flex-col pb-[env(safe-area-inset-bottom,0px)]">
         <Header />
         <main
@@ -24,6 +25,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </main>
         <Footer />
       </div>
-    </WavePauseProvider>
+    </>
   )
 }

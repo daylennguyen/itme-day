@@ -38,7 +38,6 @@ export function Footer() {
               >
                 <NavLink href="/about">About</NavLink>
                 <NavLink href="/articles">Articles</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/games">Games</NavLink>
               </nav>
               <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">

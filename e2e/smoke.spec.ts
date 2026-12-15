@@ -4,7 +4,6 @@ const pages = [
   { path: '/', heading: /building things for fun/i },
   { path: '/about', heading: /.+/ },
   { path: '/articles', heading: /.+/ },
-  { path: '/projects', heading: /.+/ },
   { path: '/games', heading: /.+/ },
 ]
 
@@ -21,7 +20,6 @@ for (const { path, heading } of pages) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1)
-    // The hero video streams in the background, so wait on load rather than network idle.
     await page.waitForLoadState('load')
     await page.waitForTimeout(500)
     expect(errors).toEqual([])
@@ -37,23 +35,28 @@ test('an article opens from the list', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
 })
 
-test('the hero video never autoplays', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'phones use the frame sequence')
-  await page.goto('/')
-  const video = page.locator('video')
-  await expect(video).toHaveCount(1)
-  await expect(video).not.toHaveAttribute('autoplay')
-  await page.waitForTimeout(1000)
-  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+test('the cloud sky only moves with scroll', async ({ page }) => {
+  await page.goto('/about')
+  const canvas = page.locator('canvas[data-scroll-driven]')
+  await expect(canvas).toHaveCount(1)
+  await page.waitForTimeout(500)
+  const time = () => canvas.getAttribute('data-time')
+  const still = await time()
+  expect(still).not.toBeNull()
+  await page.waitForTimeout(800)
+  expect(await time()).toBe(still)
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForTimeout(800)
+  expect(await time()).not.toBe(still)
 })
 
-test('reduced motion still scrubs the hero', async ({ browser }) => {
-  // Scrubbing only follows the reader's scroll, so it stays on with reduced motion.
+test('reduced motion still drives the cloud sky', async ({ browser }) => {
+  // The clouds only follow the reader's scroll, so they stay on with reduced motion.
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await context.newPage()
   await page.goto('/')
   await page.waitForLoadState('load')
-  await expect(page.locator('video, canvas')).toHaveCount(1)
+  await expect(page.locator('canvas[data-scroll-driven]')).toHaveCount(1)
   await context.close()
 })
 
